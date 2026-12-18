@@ -11,7 +11,7 @@ export default function CheckoutPage() {
       <div className="container">
         <p className="eyebrow">Checkout · private preview</p>
         <h1 className="page-title co-title">Buy OderNow.</h1>
-        <p className="notice co-banner" data-testid="checkout-banner">Simulated checkout with fictional data and review prices. Nothing you enter is sent or stored, no account is created and no payment is taken. <Link className="link-btn" href="/pricing/">Back to pricing</Link></p>
+        <p className="notice co-banner" data-testid="checkout-banner">Simulated checkout with fictional data and review prices. Nothing you enter is sent anywhere: your progress is kept only in this browser tab, so you can read an agreement and come back. No account is created and no payment is taken. <Link className="link-btn" href="/pricing/">Back to pricing</Link></p>
         <Checkout />
       </div>
     </section>

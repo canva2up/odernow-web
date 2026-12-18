@@ -39,9 +39,10 @@ export function PaymentStep({ d, set, q, onDone }: { d: CheckoutData; set: Set; 
   const man = (s: CheckoutData["manual"]) => set((x) => ({ ...x, manual: s }));
   const busy = d.online === "creating" || d.online === "verifying";
   const paid = d.online === "verified" || d.manual === "verified";
-  const ref = "ODN-DEMO-24A7";
+  const ref = d.orderRef;
   return (
     <div className="co-stack">
+      <p className="co-ref co-ref-inline" data-testid="co-pay-ref"><span>Order reference</span><code>{ref}</code></p>
       <p className="notice">Simulated payment. No provider is contacted, no money moves and no bank details are real. At launch, only a payment our server verifies can activate a subscription.</p>
       <fieldset className="co-options" disabled={paid || busy || d.online === "awaiting" || d.manual === "review"}>
         <legend>Payment method</legend>
@@ -76,7 +77,7 @@ export function PaymentStep({ d, set, q, onDone }: { d: CheckoutData; set: Set; 
               <div><dt>Payee</dt><dd>OderNow Demo Collections (fictional)</dd></div>
               <div><dt>Account</dt><dd>XXXX XXXX 0000 · IFSC DEMO0000000</dd></div>
               <div><dt>Exact amount</dt><dd>{formatINR(q.payable)}</dd></div>
-              <div><dt>Reference</dt><dd><code>{ref}</code></dd></div>
+              <div><dt>Reference</dt><dd><code>{ref}</code> (use your order reference)</dd></div>
             </dl>
             {d.manual === "idle" && (
               <form className="co-row" onSubmit={(e) => { e.preventDefault(); if (d.reference.trim().length >= 6) man("reported"); }}>
@@ -115,6 +116,11 @@ export function ActivationStep({ d }: { d: CheckoutData }) {
   useEffect(() => { setStart(new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })); }, []);
   return (
     <div className="co-stack" data-testid="co-activation">
+      <div className="co-ref-card" data-testid="co-activation-ref">
+        <span>Order reference</span>
+        <code>{d.orderRef}</code>
+        <small>Fictional. Quote this reference if you contact support about this order.</small>
+      </div>
       <p className="co-ok">This is where a verified purchase would continue. Nothing was created, charged or sent.</p>
       <ol className="guide co-checklist">
         <li><b>Payment verified</b> by our server ({d.method === "online" ? "online" : "bank transfer"}, simulated)</li>

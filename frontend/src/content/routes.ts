@@ -12,6 +12,7 @@ export const candidateRoutes: { path: string; status: "existing-preserve" | "pro
   { path: "/legal/review-drafts/", status: "review-only" },
   { path: "/checkout/", status: "review-only" },
   { path: "/quote/", status: "review-only" },
+  { path: "/approval/", status: "review-only" },
 ];
 
 // Engineering adds paths here once approved for publication and sitemap exposure.

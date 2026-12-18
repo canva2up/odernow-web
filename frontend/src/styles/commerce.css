@@ -116,3 +116,96 @@ body:has(.co-page) .site-footer { padding-bottom: 72px; }
   .legal-nav ul { flex-direction: column; }
   .legal-nav a { border-radius: var(--r-md); width: 100%; }
 }
+
+/* ---------- Checkout: saved progress + order reference ---------- */
+.co-restored { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: var(--s6); }
+.co-ref { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin: 0 0 var(--s4); font-size: var(--fs-small); }
+.co-ref span { color: inherit; opacity: 0.85; }
+.co-ref code, .co-ref-card code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.06em; font-weight: 600; }
+.co-summary .co-ref code { color: var(--brass-soft); }
+.co-ref-inline { justify-content: flex-start; color: var(--text-2); }
+.co-ref-inline code { color: var(--wine); }
+.co-ref-card { display: grid; gap: 4px; padding: 18px 20px; border-radius: var(--r-md); background: var(--ivory); border: 1px solid var(--line-strong); }
+.co-ref-card span { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wine); }
+.co-ref-card code { font-size: 1.5rem; color: var(--ink); }
+.co-ref-card small { color: var(--text-2); font-size: var(--fs-small); }
+.co-reset { display: inline-block; margin-top: var(--s4); color: var(--brass-soft); }
+
+/* ---------- Founder approval sheet ---------- */
+.ap-title { margin-bottom: var(--s6); }
+.ap-banner { max-width: 72ch; margin-bottom: var(--s10); }
+.ap-bar { position: sticky; top: calc(var(--header-h) + 8px); z-index: 5; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding: 14px 18px; margin-bottom: var(--s10); background: var(--ink); color: var(--paper); border-radius: var(--r-lg); }
+.ap-tally { display: flex; gap: 22px; margin: 0; }
+.ap-tally div { display: grid; }
+.ap-tally dt { font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass-soft); }
+.ap-tally dd { margin: 0; font-size: 1.5rem; font-weight: 500; }
+.ap-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ap-bar .btn-outline { color: var(--paper); border-color: var(--line-dark); }
+.ap-group { margin-bottom: var(--s12); }
+.ap-h { font-size: 1.35rem; font-weight: 500; letter-spacing: -0.02em; margin: 0 0 var(--s2); }
+.ap-group .fine { margin: 0 0 var(--s4); }
+.ap-table { min-width: 760px; }
+.ap-table thead th { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wine); border-bottom-width: 1px; }
+.ap-table tbody th { width: 24%; }
+.ap-table td small { display: block; margin-top: 4px; color: var(--text-2); font-size: var(--fs-small); }
+.ap-table tr[data-choice="approve"] { background: var(--ok-bg); }
+.ap-table tr[data-choice="change"] { background: var(--warn-bg); }
+.ap-table tr[data-choice="hold"] { background: var(--paper-2); }
+.ap-choose { width: 260px; }
+.ap-choices { display: flex; gap: 6px; margin-bottom: 8px; }
+.ap-choices label { position: relative; padding: 6px 11px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: var(--fs-small); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+.ap-choices label:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ap-choices input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.ap-choices label[data-on="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ap-note { width: 100%; padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: var(--r-xs); background: var(--ivory); font: inherit; font-size: var(--fs-small); }
+.ap-sign { display: grid; gap: 12px; padding-top: var(--s6); border-top: 2px solid var(--ink); }
+.ap-sign p { display: flex; gap: 16px; align-items: flex-end; margin: 0; }
+.ap-sign p > span:first-child { min-width: 110px; font-weight: 600; }
+.ap-line { flex: 1; max-width: 420px; min-height: 1.6em; border-bottom: 1px solid var(--ink); }
+
+@media (max-width: 760px) {
+  .ap-bar { position: static; }
+  .ap-tally { gap: 18px; }
+  .ap-tally dd { font-size: 1.25rem; }
+  .ap-group .table-scroll { overflow: visible; }
+  .ap-table { min-width: 0; }
+  .ap-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ap-table, .ap-table tbody, .ap-table tr, .ap-table th, .ap-table td { display: block; width: 100%; }
+  .ap-table tr { padding: 14px 12px; border-bottom: 1px solid var(--line); }
+  .ap-table tbody th, .ap-table td { padding: 0; border: 0; }
+  .ap-table tbody th { width: 100%; margin-bottom: 4px; }
+  .ap-table td + td { margin-top: 12px; }
+  .ap-choose { width: 100%; }
+  .ap-choices label { padding: 9px 14px; }
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  .site-header, .site-footer, .skip-link, .ap-actions, .ap-page .eyebrow { display: none !important; }
+  .ap-page { padding: 0 !important; }
+  .ap-page .container { max-width: none; padding: 0; }
+  .ap-title { font-size: 18pt; margin: 0 0 4pt; }
+  .ap-banner { font-size: 8pt; margin: 0 0 6pt; padding: 4pt 6pt; }
+  .ap-bar { position: static; padding: 4pt 8pt; margin-bottom: 6pt; background: none; color: #000; border: 1px solid #999; }
+  .ap-tally dt { color: #444; }
+  .ap-tally dd { font-size: 11pt; }
+  .ap-group { margin-bottom: 6pt; break-inside: avoid; }
+  .ap-h { font-size: 10pt; margin-bottom: 2pt; }
+  .ap-group .fine { display: none; }
+  .table-scroll { overflow: visible; }
+  .ap-table { min-width: 0; }
+  .ap-table th, .ap-table td { padding: 2pt 4pt; font-size: 7.5pt; }
+  .ap-table td small { font-size: 6.5pt; margin-top: 1pt; }
+  .ap-choose { width: 300px; }
+  .ap-choose { display: table-cell; }
+  .ap-choices { display: inline-flex; margin: 0 4pt 0 0; gap: 3pt; vertical-align: middle; }
+  .ap-note { display: inline-block; width: 120px; vertical-align: middle; }
+  .ap-choices label { padding: 0 5pt; font-size: 7pt; }
+  .ap-choices label[data-on="true"] { background: #000; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ap-note { padding: 1pt 3pt; font-size: 7pt; border-color: #bbb; }
+  .ap-note:placeholder-shown { border-style: dotted; }
+  .ap-note::placeholder { color: transparent; }
+  .ap-table tr[data-choice] { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ap-sign { padding-top: 4pt; gap: 4pt; font-size: 8pt; }
+}
+

@@ -23,6 +23,7 @@ export interface CheckoutData {
   agree: { msa: boolean; sub: boolean; privacy: boolean; marketing: boolean };
   method: "online" | "manual";
   online: OnlineState; manual: ManualState; reference: string;
+  orderRef: string; // fictional order reference, created when the buyer reaches payment
 }
 
 export const initialData = (plan: PlanId, months: Term): CheckoutData => ({
@@ -32,8 +33,35 @@ export const initialData = (plan: PlanId, months: Term): CheckoutData => ({
   addOns: [],
   offer: { code: "", status: "idle", message: "", discount: 0, title: "" },
   agree: { msa: false, sub: false, privacy: false, marketing: false },
-  method: "online", online: "idle", manual: "idle", reference: "",
+  method: "online", online: "idle", manual: "idle", reference: "", orderRef: "",
 });
+
+// Fictional order reference, e.g. ODN-DEMO-7K3Q. Unambiguous characters only.
+export const newOrderRef = () => {
+  const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  return "ODN-DEMO-" + Array.from({ length: 4 }, () => a[Math.floor(Math.random() * a.length)]).join("");
+};
+
+// Progress is kept in this browser tab only (sessionStorage), so a buyer can open an agreement and come back.
+// It is never sent anywhere and is cleared when the tab closes or the buyer starts over.
+export const SAVE_KEY = "odn-checkout-preview-v1";
+export interface SavedCheckout { search: string; d: CheckoutData; step: number; done: number; version: number; expired: boolean }
+
+// In-flight simulated states can't resume after a page change; settle them into a safe, honest state.
+export const settle = (d: CheckoutData): CheckoutData => ({
+  ...d,
+  offer: d.offer.status === "loading" ? { ...d.offer, status: "idle", message: "" } : d.offer,
+  online: d.online === "creating" ? "idle" : d.online === "verifying" ? "ambiguous" : d.online,
+});
+
+export function readSaved(search: string): SavedCheckout | null {
+  try {
+    const s = JSON.parse(sessionStorage.getItem(SAVE_KEY) ?? "null") as SavedCheckout | null;
+    return s && s.search === search && s.d?.account ? { ...s, d: settle({ ...initialData(s.d.plan, s.d.months), ...s.d }) } : null;
+  } catch {
+    return null;
+  }
+}
 
 export const syntheticAccount = { name: "Asha Rao", email: "asha@example.test", phone: "9000000000", codeSent: true, code: "000000", verified: true };
 export const syntheticBusiness = { name: "Saffron & Salt (fictional)", type: "Restaurant", city: "Pune", state: "Maharashtra", billingName: "Saffron & Salt Hospitality (fictional)", gstin: "" };

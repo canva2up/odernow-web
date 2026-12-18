@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { buildQuote, evaluateOffer, formatINR, selectableTerm, type PlanId, type Term } from "@/lib/commerce/engine";
-import { STEPS, demoQuotes, initialData, type AssistedQuote, type CheckoutData } from "./checkoutData";
+import { SAVE_KEY, STEPS, demoQuotes, initialData, newOrderRef, readSaved, type AssistedQuote, type CheckoutData, type SavedCheckout } from "./checkoutData";
 import { AccountStep, BusinessStep, OfferStep, PlanStep, ServicesStep } from "./CheckoutSteps";
 import { ActivationStep, PaymentStep, ReviewStep } from "./CheckoutPay";
 
@@ -41,6 +41,8 @@ export function Checkout() {
   const [expired, setExpired] = useState(false);
   const [version, setVersion] = useState(1);
   const [sheet, setSheet] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [restored, setRestored] = useState(false);
   const head = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
 
@@ -48,8 +50,17 @@ export function Checkout() {
     const p = new URLSearchParams(window.location.search);
     const qid = p.get("quote");
     const qq = qid ? demoQuotes[qid] ?? null : null;
+    if (qq) setQuote(qq);
+    const saved = readSaved(window.location.search);
+    setReady(true);
+    if (saved) {
+      setD(saved.d); setStep(saved.step); setDone(saved.done); setVersion(saved.version); setExpired(saved.expired);
+      if (qq) setQuote({ ...qq, expired: saved.expired });
+      setRestored(saved.step > 0 || saved.done > 0);
+      return;
+    }
     if (qq) {
-      setQuote(qq); setExpired(qq.expired); setVersion(qq.version);
+      setExpired(qq.expired); setVersion(qq.version);
       const r = qq.offerCode ? evaluateOffer(qq.offerCode, qq.plan, qq.months, qq.id) : null;
       setD((x) => ({ ...initialData(qq.plan, qq.months), addOns: qq.addOns, offer: r && r.ok ? { code: qq.offerCode, status: "applied", message: "", discount: r.discount, title: r.offer.title } : x.offer }));
       return;
@@ -60,13 +71,27 @@ export function Checkout() {
   }, []);
 
   useEffect(() => {
+    if (!ready) return;
+    const s: SavedCheckout = { search: window.location.search, d, step, done, version, expired };
+    try { sessionStorage.setItem(SAVE_KEY, JSON.stringify(s)); } catch { /* storage unavailable: progress simply isn't kept */ }
+  }, [ready, d, step, done, version, expired]);
+
+  useEffect(() => {
     if (first.current) { first.current = false; return; }
     head.current?.focus();
   }, [step]);
 
+  const startOver = () => {
+    try { sessionStorage.removeItem(SAVE_KEY); } catch { /* nothing saved */ }
+    window.location.reload();
+  };
+
   const q = buildQuote(d.plan, d.months, d.offer.status === "applied" ? { discount: d.offer.discount, title: d.offer.title } : null, d.addOns)!;
   const set = (fn: (x: CheckoutData) => CheckoutData) => setD((x) => fn(x));
-  const go = (n: number) => { setErrors({}); setStep(n); setSheet(false); };
+  const go = (n: number) => {
+    setErrors({}); setStep(n); setSheet(false); setRestored(false);
+    if (n >= 6) setD((x) => (x.orderRef ? x : { ...x, orderRef: newOrderRef() }));
+  };
   const next = () => {
     const e = validate(step, d, expired);
     setErrors(e);
@@ -80,6 +105,11 @@ export function Checkout() {
 
   return (
     <div className="co" data-testid="checkout">
+      {restored && (
+        <p className="notice co-restored" role="status" data-testid="co-restored">
+          We kept your progress from earlier in this tab. <button type="button" className="link-btn" onClick={startOver} data-testid="co-start-over">Start over</button>
+        </p>
+      )}
       <nav aria-label="Checkout steps" className="co-steps">
         <ol>
           {STEPS.map((s, i) => (
@@ -119,6 +149,7 @@ export function Checkout() {
           </button>
           <div className="co-summary-body">
             <p className="eyebrow">Your quote{quote ? ` · ${quote.id} v${version}` : ""}</p>
+            {d.orderRef && <p className="co-ref" data-testid="co-summary-ref"><span>Order reference</span><code>{d.orderRef}</code></p>}
             <ul className="co-lines">
               {q.lines.map((l) => (
                 <li key={l.label}><span>{l.label}</span><span>{l.amount === null ? l.note : formatINR(l.amount)}</span></li>
@@ -128,6 +159,7 @@ export function Checkout() {
             <p className="fine">For {d.months} months of service, ≈ {formatINR(q.monthlyEquivalent)}/month equivalent. Before applicable tax. Renewal is quoted separately.</p>
             {quote && <p className="fine">Prepared by {quote.preparedBy}. Valid until {quote.validUntil}{expired ? " (expired)" : ""}.</p>}
             <span className="tag-illustrative">Simulated preview · review prices</span>
+            {(step > 0 || done > 0) && !restored && <button type="button" className="link-btn co-reset" onClick={startOver} data-testid="co-summary-start-over">Start over</button>}
           </div>
         </aside>
       </div>
