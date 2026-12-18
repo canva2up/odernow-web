@@ -5,7 +5,7 @@
   "scripts": {
     "start": "next dev -p 3000 -H 0.0.0.0",
     "dev": "next dev -p 3000",
-    "build": "next build && rm -rf build && cp -r out build",
+    "build": "bash scripts/build-safe.sh",
     "preview": "python3 -m http.server 4000 --directory out",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/commerce.test.mjs"

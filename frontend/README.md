@@ -12,7 +12,7 @@ Isolated, static-export corporate website candidate for **odernow.io**. It is **
 ```bash
 yarn install          # generates/uses the real yarn.lock (this repo ships yarn.lock)
 yarn dev              # local dev on :3000
-yarn build            # static export to ./out (also copied to ./build for the preview host)
+yarn build            # static export to ./out (also ./build). Builds in an isolated copy, so it's safe while `yarn start` runs
 yarn preview          # serve ./out on :4000 (python3 http.server)
 yarn typecheck        # tsc --noEmit
 ```
