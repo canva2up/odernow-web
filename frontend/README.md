@@ -1,70 +1,43 @@
-# Getting Started with Create React App
+# OderNow — Flagship Corporate Website (design candidate)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Isolated, static-export corporate website candidate for **odernow.io**. It is **not** a production release, does not touch the SaaS application or the live corporate site, and collects no data.
 
-## Available Scripts
+## Stack
+- Next.js 15.5.4 (App Router, `output: "export"`, `trailingSlash: true`), React 19.1.1, TypeScript 5.9.2
+- Organised modern CSS with design tokens (`src/styles/tokens.css`), CSS Grid/Flexbox, `clamp()` fluid type
+- Motion: framer-motion 15.0.3 (scroll reveals, hero 3D tilt/parallax, ticket layout), Lenis 1.3.11 (smooth scroll, disabled under `prefers-reduced-motion`). The hero headline reveal is pure CSS so it never depends on JavaScript.
+- Font: Plus Jakarta Sans, self-hosted via `@fontsource-variable/plus-jakarta-sans` (SIL OFL 1.1). No external font fetch.
 
-In the project directory, you can run:
+## Commands
+```bash
+yarn install          # generates/uses the real yarn.lock (this repo ships yarn.lock)
+yarn dev              # local dev on :3000
+yarn build            # static export to ./out (also copied to ./build for the preview host)
+yarn preview          # serve ./out on :4000 (python3 http.server)
+yarn typecheck        # tsc --noEmit
+```
+If you prefer npm: run `npm install` once to generate `package-lock.json`, then `npm ci`, `npm run dev`, `npm run build`. No lint or test scripts are defined yet, so none are claimed.
 
-### `npm start`
+## Structure
+```
+src/app/            routes, layout, not-found, robots.ts, sitemap.ts, icon.svg
+src/components/     Header (mega menus, mobile nav), Footer, SignInDialog, EnquiryForm, FaqList,
+                    Reveal (motion primitives), Marquee, Sections/Blocks/Guides
+src/components/home Hero (signature stage story), StageScreens, SolutionsShowcase
+src/components/demos Ecosystem, GuestPhone, OpsBoard (KDS), Workspace, BillingInsights,
+                    BrandSwitcher, OutletSwitcher, PrintingEcosystem, Demo (switch)
+src/content/        typed copy: site/nav/CTA/integration data, availability registry,
+                    products, solutions, faq, route inventory
+src/styles/         tokens, base, header, sections, pages
+public/assets/      images (AI-generated, see docs/ASSETS.md), brand/ (drop approved logo here)
+docs/               ROUTES, ASSETS, INTEGRATION (CSP, enquiry contract), STATUS (checklist, evidence)
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Key configuration
+- `NEXT_PUBLIC_ALLOW_INDEXING` — unset by default ⇒ every page `noindex, nofollow`, robots.txt disallows all, sitemap is empty.
+- `NEXT_PUBLIC_SITE_URL` — canonical base URL (defaults to https://odernow.io).
+- `src/content/availability.ts` — private capability status registry; `publicClaim` defaults to `false`.
+- `src/content/site.ts › integrations` — sign-in URLs, enquiry endpoint, social links. All `null`/empty until owner approval.
+- `src/content/routes.ts › approvedRoutes` — only these are ever listed in the sitemap.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+See `docs/STATUS.md` for the progress table, verification evidence and known limitations.

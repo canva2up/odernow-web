@@ -1,0 +1,83 @@
+:root {
+  /* Brand */
+  --wine: #662E40;
+  --wine-deep: #4A1F2E;
+  --wine-ink: #34141F;
+  --wine-soft: #84405A;
+  --wine-tint: #EFE1E2;
+  --paper: #F6F1E7;
+  --paper-2: #EEE7D9;
+  --paper-3: #E4DBCA;
+  --ivory: #FBF8F2;
+  --brass: #E8BF68;
+  --brass-deep: #8A6420; /* brass for text on paper (AA) */
+  --brass-soft: #F3DDA8;
+  --ink: #202725;
+  --ink-2: #2B3330;
+  --ink-3: #151A19;
+
+  /* Text */
+  --text: #202725;
+  --text-2: #46514D;
+  --text-3: #5D6864;
+  --text-on-dark: #F6F1E7;
+  --text-on-dark-2: #C9C2B4;
+
+  /* Lines */
+  --line: rgba(32, 39, 37, 0.12);
+  --line-strong: rgba(32, 39, 37, 0.22);
+  --line-dark: rgba(246, 241, 231, 0.14);
+
+  /* Semantic */
+  --ok: #2F6B4F; --ok-bg: #E3EFE7;
+  --warn: #8A5A12; --warn-bg: #F7EBCF;
+  --err: #A3302F; --err-bg: #F6E1DE;
+  --info: #2C5A73; --info-bg: #E0ECF1;
+  --focus: #2C5A73;
+
+  /* Type */
+  --font: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-display: clamp(2.35rem, 1.05rem + 5.6vw, 5.6rem);
+  --fs-page: clamp(2.1rem, 1.2rem + 3.6vw, 4.25rem);
+  --fs-h2: clamp(1.75rem, 1.15rem + 2.3vw, 3.15rem);
+  --fs-h3: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem);
+  --fs-h4: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+  --fs-lede: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --fs-body: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+  --fs-small: 0.875rem;
+  --fs-xs: 0.78rem;
+
+  /* Space (4px base) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px;
+  --s10: 40px; --s12: 48px; --s16: 64px; --s20: 80px; --s24: 96px; --s32: 128px;
+  --section-y: clamp(72px, 6vw + 40px, 152px);
+  --gutter: clamp(18px, 4.5vw, 72px);
+
+  /* Containers */
+  --container: 1320px;
+  --container-wide: 1600px;
+  --container-read: 720px;
+
+  /* Radius */
+  --r-xs: 6px; --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-xl: 36px; --r-pill: 999px;
+
+  /* Elevation */
+  --e1: 0 1px 2px rgba(32, 39, 37, 0.06), 0 2px 8px rgba(32, 39, 37, 0.05);
+  --e2: 0 12px 32px -12px rgba(32, 39, 37, 0.22), 0 2px 6px rgba(32, 39, 37, 0.06);
+  --e3: 0 40px 80px -30px rgba(52, 20, 31, 0.45), 0 12px 24px -12px rgba(32, 39, 37, 0.25);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-micro: 160ms;
+  --t-comp: 320ms;
+  --t-story: 800ms;
+
+  /* Layers */
+  --z-header: 50; --z-mega: 60; --z-mobile: 80; --z-dialog: 100;
+  --header-h: 72px;
+}
+
+@media (min-width: 900px) {
+  :root { --header-h: 80px; }
+}

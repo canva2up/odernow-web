@@ -1,0 +1,13 @@
+export interface Faq { q: string; a: string; topic: string }
+
+export const faqs: Faq[] = [
+  { topic: "Business types", q: "What kinds of businesses is OderNow designed for?", a: "Restaurants, cafés, bakeries, quick-service counters, cloud kitchens, food courts, hotels and resorts, and operators running several outlets. During consultation we confirm whether your specific workflow is a good fit." },
+  { topic: "Ordering modes", q: "Which ordering modes can guests use?", a: "The platform is designed around dine-in QR ordering, pickup and takeaway, and staff-assisted ordering. Delivery and hotel room-service ordering are available where they have been configured for your business. OderNow does not provide its own courier network." },
+  { topic: "Hardware", q: "Can I use my existing printers and devices?", a: "OderNow runs in modern browsers on phones, tablets and computers. Printing supports thermal roll formats and A4/PDF documents, but compatibility depends on the printer model, operating system and connection type. We review your hardware before setup and do not guarantee compatibility with every printer." },
+  { topic: "Staff access", q: "How does staff access work?", a: "Owners assign roles so that staff see only the areas and outlets they need. Access is scoped per merchant and per outlet." },
+  { topic: "Multiple outlets", q: "Can I manage more than one outlet?", a: "Yes. Multi-outlet businesses can keep outlet-specific menus and configurations while owners keep a combined view. Your outlet requirements are discussed during consultation." },
+  { topic: "Getting started", q: "How do I get started?", a: "Onboarding is assisted. You share your requirements, we help configure your business, prepare your staff and confirm readiness before you start serving guests. Public self-service sign-up is not open." },
+  { topic: "Pricing", q: "How much does OderNow cost?", a: "OderNow is subscription-based. Pricing is shared on request after we understand your outlets and requirements. We do not publish prices until the official price book is approved." },
+  { topic: "Support", q: "What support is available?", a: "Merchants receive assisted onboarding and support. Support channels and hours are confirmed with you during onboarding; we do not promise a response time here." },
+  { topic: "Availability", q: "Is every feature on this website available today?", a: "Not necessarily. Some interfaces on this site are illustrative, and some capabilities are planned or available only where configured. Each product page marks availability, and we confirm what applies to your business before you commit." },
+];

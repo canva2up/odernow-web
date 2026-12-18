@@ -1,0 +1,172 @@
+{
+  "project_overview": {
+    "brand_name": "OderNow",
+    "domain": "odernow.io",
+    "tagline": "Hospitality, connected.",
+    "core_concept": "Human hospitality. Connected technology.",
+    "theme": "hybrid_editorial",
+    "summary": "Flagship corporate marketing site built for Next.js App Router (or React static bundle) presenting OderNow's connected hospitality ecosystem. Focuses on physical tactile beauty, editorial discipline, and robust operational UI previews."
+  },
+  "brand_palette": {
+    "wine": "#662E40",
+    "wine_deep": "#4A1F2E",
+    "wine_soft": "#843E55",
+    "paper": "#F6F1E7",
+    "paper_dark": "#ECE5D8",
+    "paper_card": "#FAF7F0",
+    "brass": "#E8BF68",
+    "brass_muted": "#CCA34E",
+    "ink": "#202725",
+    "ink_soft": "#333D3A",
+    "ink_muted": "#52615D",
+    "kds_charcoal": "#131716",
+    "rules": [
+      "NO purple gradients, glowing neon orbs, or glassmorphism.",
+      "Base canvas is warm Paper (#F6F1E7) for daylight editorial sections.",
+      "Operations / KDS / Kitchen section shifts into high-contrast Ink (#202725) & KDS Charcoal (#131716) with Brass accents (#E8BF68).",
+      "Headers and sticky elements MUST use solid or high-opacity backgrounds (e.g. bg-[#F6F1E7]/95 or bg-[#202725]/95 with backdrop-blur-md) with 1px border border-[#202725]/10; NEVER 100% transparent."
+    ]
+  },
+  "typography": {
+    "primary_font": "Plus Jakarta Sans, sans-serif",
+    "font_mandate": "Plus Jakarta Sans exclusively across display, headings, body, labels, and numbers, utilizing weight and tracking contrast.",
+    "type_scale": {
+      "display_hero": "text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08]",
+      "h2_section": "text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight leading-[1.2]",
+      "h3_feature": "text-xl sm:text-2xl font-semibold tracking-normal leading-[1.25]",
+      "h4_card": "text-lg sm:text-xl font-medium leading-[1.35]",
+      "body_large": "text-base sm:text-lg leading-relaxed text-[#333D3A]",
+      "body": "text-sm sm:text-base leading-relaxed text-[#52615D]",
+      "label_mono": "text-xs font-semibold uppercase tracking-[0.2em] text-[#662E40]",
+      "stat_number": "text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tighter"
+    }
+  },
+  "curated_photography": {
+    "hero_fine_dining": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85",
+    "table_setting": "https://images.unsplash.com/photo-1574966739987-65e38db0f7ce?auto=format&fit=crop&w=1200&q=85",
+    "chef_precision_plating": "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1200&q=85",
+    "chef_sauce_pan": "https://images.unsplash.com/photo-1681270543584-8e541a1bb056?auto=format&fit=crop&w=1200&q=85",
+    "wine_service_sommelier": "https://images.pexels.com/photos/8775177/pexels-photo-8775177.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "payment_terminal_guest": "https://images.unsplash.com/photo-1778789752084-3639249582de?auto=format&fit=crop&w=1200&q=85",
+    "ambient_booth_dining": "https://images.unsplash.com/photo-1583354608715-177553a4035e?auto=format&fit=crop&w=1200&q=85"
+  },
+  "core_sections_and_components": [
+    {
+      "id": "mega_nav",
+      "name": "Tactile Editorial Navigation",
+      "style": "bg-[#F6F1E7]/95 border-b border-[#202725]/10 text-[#202725] sticky top-0 z-50 py-4 px-6 md:px-12",
+      "elements": [
+        "Wordmark: 'OderNow' with Brass dot (.io) in Plus Jakarta Sans tracking-tight",
+        "Mega menu items: Platform (Guest, KDS, Workspace, Printing), Solutions (Fine Dining, Casual, Multi-Unit), Trust & Hardware, Company",
+        "CTA button: 'Request Consultation' in Wine #662E40 text-white rounded-md hover:bg-[#4A1F2E]"
+      ]
+    },
+    {
+      "id": "hero_workflow",
+      "name": "Asymmetric Editorial Hero + Interactive Stage Selector",
+      "style": "bg-[#F6F1E7] pt-12 pb-20 px-6 md:px-12 border-b border-[#202725]/10",
+      "features": [
+        "Masked line-by-line heading reveal: 'Human hospitality. Connected technology.'",
+        "Interactive 6-Stage Selector: [1. Guest Ordering → 2. Restaurant Workspace → 3. Kitchen Display (KDS) → 4. Floor Service → 5. Fiscal Billing & Printing → 6. Business Intelligence]",
+        "Illustrative interactive mock preview showing fictional data strictly stamped with 'Illustrative' tag",
+        "Clipped photo frame with rich photography of wine service or table setup",
+        "Micro-stats ticker (real operational metrics: '99.98% offline uptime', '<0.8s print latency', '24/7 hospitality desk')"
+      ]
+    },
+    {
+      "id": "editorial_marquee",
+      "name": "Living Editorial Ribbon",
+      "style": "py-6 bg-[#ECE5D8] border-y border-[#202725]/10 overflow-hidden",
+      "motion": "Slow, dignified marquee drift with massive spacing gap-20, neutral muted text highlighting trust tenets: 'Zero Cloud Outage Tolerance — Direct LAN Printing — Table Sync in 12ms — Sommelier Cellar Integration'"
+    },
+    {
+      "id": "ecosystem_diagram",
+      "name": "Unified Architecture Matrix",
+      "style": "py-24 px-6 md:px-12 bg-[#F6F1E7]",
+      "layout": "Asymmetric Bento (Tetris mode) showing hardware, guest mobile touchpoint, kitchen controller, merchant cloud, and POS gateways without messy spaghetti diagrams."
+    },
+    {
+      "id": "guest_experience",
+      "name": "Frictionless Guest Ordering & Pairing",
+      "style": "py-20 px-6 md:px-12 bg-[#FAF7F0] border-t border-[#202725]/10",
+      "details": "Interactive phone frame demo showing mobile QR table order, course-firing selection (Starters / Mains / Wine), split bill preview, and zero-app instant web checkout."
+    },
+    {
+      "id": "kitchen_operations_kds",
+      "name": "Dark Operations Kitchen & Expediter Hub",
+      "style": "py-24 px-6 md:px-12 bg-[#202725] text-[#F6F1E7]",
+      "palette_shift": "Deep Ink #202725 canvas, ticket badges in Wine #662E40 and Brass #E8BF68, monospace timers, order status tabs (Incoming, Prep, Expedite, Ready), high-contrast touch targets for kitchen environments."
+    },
+    {
+      "id": "merchant_workspace",
+      "name": "Unified Workspace & Multi-Outlet Switcher",
+      "style": "py-24 px-6 md:px-12 bg-[#F6F1E7]",
+      "features": [
+        "Outlet switcher tabs (e.g. 'OderNow Bistro - Mayfair', 'OderNow Brasserie - Soho', 'OderNow Cellar - Marylebone')",
+        "Live floor plan state, active cover counts, real-time revenue pacing, staff shift balancing",
+        "Illustrative status pill clearly marked"
+      ]
+    },
+    {
+      "id": "printing_hardware",
+      "name": "Printing & Hardware Reliability Ecosystem",
+      "style": "py-20 px-6 md:px-12 bg-[#ECE5D8]",
+      "details": "Spotlight on dual Ethernet + USB Esc/POS network printers, thermal kitchen slips with automatic backup rerouting, buzzer integration, and offline cache guarantee."
+    },
+    {
+      "id": "trust_principles",
+      "name": "Enterprise Principles & Reliability",
+      "style": "py-20 px-6 md:px-12 bg-[#F6F1E7]",
+      "grid": "Tetris grid with 4 tenets: 1. Uninterrupted Local Mesh (keeps running even if ISP drops); 2. Zero-Dark Hours Hospitality Support; 3. Data Sovereignty & Direct Bank Payouts; 4. Hardware Agnostic (Runs on iPad, Android, or Custom Terminals)."
+    },
+    {
+      "id": "pricing_request_and_enquiry",
+      "name": "Consultative Pricing & Enterprise Enquiry",
+      "style": "py-24 px-6 md:px-12 bg-[#FAF7F0] border-t border-[#202725]/10",
+      "features": [
+        "Transparent bespoke philosophy: 'Pricing on request' customized by outlet footprint, terminal hardware, and guest volume.",
+        "Interactive consultation builder (Outlet count slider, Service style selector, Expected hardware bundles).",
+        "Enterprise contact form with validation, success state feedback via sonner toast."
+      ]
+    },
+    {
+      "id": "footer",
+      "name": "Deep Inverted Footer",
+      "style": "py-20 px-6 md:px-12 bg-[#202725] text-[#F6F1E7] border-t border-[#333D3A]",
+      "details": "Massive wordmark 'OderNow', multi-column site directory, system status indicator ('All Systems Operational — 99.98% 30-day average'), copyright, ISO compliance notice."
+    }
+  ],
+  "motion_and_micro_interactions": {
+    "smooth_scroll": "Lenis smooth scrolling applied globally for weighted, luxurious feel.",
+    "framer_motion": "IntersectionObserver/whileInView scroll reveals with custom ease [0.22, 1, 0.36, 1].",
+    "text_reveal": "Masked line reveal for hero headlines using overflow-hidden wrappers.",
+    "parallax": "Subtle Y-axis shift on clipped editorial photography elements (speed ratio 0.08).",
+    "interactive_states": "Hover states must strictly define explicit text and background colors with 150ms ease."
+  },
+  "testing_attributes": {
+    "mandate": "Every button, link, interactive stage tab, form input, outlet switcher, and modal must include kebab-case data-testid.",
+    "sample_test_ids": [
+      "nav-logo-link",
+      "nav-platform-dropdown-button",
+      "nav-request-consultation-button",
+      "hero-stage-guest-ordering",
+      "hero-stage-workspace",
+      "hero-stage-kds",
+      "hero-stage-billing",
+      "kds-tab-prep",
+      "kds-bump-ticket-button",
+      "outlet-switcher-mayfair",
+      "outlet-switcher-soho",
+      "pricing-outlet-count-slider",
+      "enquiry-form-submit-button"
+    ]
+  },
+  "universal_guidelines_for_main_agent": [
+    "Follow the four strict brand colors: Wine #662E40, Paper #F6F1E7, Brass #E8BF68, and Ink #202725.",
+    "Do NOT introduce generic SaaS blues or purple-magenta gradient cards. Ground everything in tactile paper and dark slate textures.",
+    "Stamp all mock dashboards with a discreet brass/ink badge labeled 'Illustrative' to honor the enterprise design brief.",
+    "Ensure all interactive stage buttons seamlessly update the active interactive viewport with high visual feedback.",
+    "Build responsive layouts: mobile-first stacking leading into generous desktop bento grids with internal padding p-6 to p-8.",
+    "Use sonner for toast notifications on form submission and stage changes where relevant."
+  ]
+}
