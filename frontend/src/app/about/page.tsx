@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { gate } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero, SectionHead, CtaBand } from "@/components/Sections";
 import { Reveal, MaskReveal } from "@/components/Reveal";
 import { srcSet } from "@/lib/img";
 
-export const metadata: Metadata = { title: "About", description: "OderNow's mission, vision and hospitality philosophy.", alternates: { canonical: "/about/" } };
+export const metadata: Metadata = gate({ title: "About", description: "OderNow's mission, vision and hospitality philosophy.", alternates: { canonical: "/about/" } });
 
 export default function About() {
   return (

@@ -18,16 +18,20 @@ All routes are statically exported (`out/<route>/index.html`, `trailingSlash: tr
 | `/products/insights/` | proposed | Reports demo |
 | `/solutions/` | proposed | Showcase + comparison table |
 | `/solutions/restaurants/` … `/solutions/takeaway-delivery/` (7) | proposed | Hero layout varies: overlay / split / stacked |
-| `/pricing/` | proposed | Pricing on request; comparison ready for approved data |
-| `/getting-started/` | proposed | Assisted onboarding + demo enquiry (Get Started target) |
+| `/pricing/` | proposed | Proposal prices (subject to founder approval), term selector, comparison, add-ons, market reference |
+| `/getting-started/` | proposed | Two paths: buy online (checkout preview) or talk to sales (enquiry) |
+| `/checkout/` | review-only (noindex) | 8-step simulated checkout: plan, account, business, services, offer, review, payment (online / manual transfer), activation. Fictional data only; nothing is sent, stored or charged. `?plan=&term=` and `?quote=` params |
+| `/quote/` | review-only (noindex) | Fictional sales-prepared quote (assisted path) that opens checkout |
 | `/resources/` | proposed | Guides, product education, printer guidance |
 | `/support/` | proposed | Merchant support guidance |
 | `/faq/` | proposed | All FAQs |
 | `/trust/` | proposed | Principles, no unverified claims |
 | `/contact/` | proposed | Prospect / support / partnership routes |
-| `/legal/privacy/`, `/legal/terms/`, `/legal/legal-notice/` | review-only (noindex) | Reserved layouts. Replace with existing approved legal URLs; footer links must point to those URLs at integration |
+| `/legal/privacy/`, `/legal/terms/`, `/legal/cookies/`, `/legal/contact/`, `/legal/cancellations-refunds/`, `/legal/delivery/` | review-only (noindex) | Verbatim reference copies of the published odernow.io documents (retrieved 2026-12-18); the published pages stay authoritative |
+| `/legal/legal-notice/` | review-only (noindex) | Held layout, no approved text exists |
+| `/legal/review-drafts/` | review-only (noindex) | Commercial policies that need founder/legal drafting. No policy text is published |
 | `/404.html` | exported | Custom not-found page |
 
-Not created on purpose: careers, press, partners, investors, public sign-up, checkout.
+Not created on purpose: careers, press, partners, investors, real sign-up/registration, live payments.
 
 Merchant Sign In is a local chooser dialog (no route, no credential fields). Wire `integrations.merchantSignInUrl` / `staffSignInUrl` only after approval.

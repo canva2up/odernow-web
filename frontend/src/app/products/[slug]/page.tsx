@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { gate } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { products, getProduct } from "@/content/products";
 import { PageHero, SectionHead, Status, CtaBand, RelatedProducts } from "@/components/Sections";
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getProduct((await params).slug);
-  return p ? { title: p.name, description: p.intro, alternates: { canonical: `/products/${p.slug}/` } } : {};
+  return p ? gate({ title: p.name, description: p.intro, alternates: { canonical: `/products/${p.slug}/` } }) : {};
 }
 
 const variants = ["split", "stacked", "split", "overlay", "split", "stacked", "split", "stacked"] as const;

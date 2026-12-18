@@ -1,0 +1,374 @@
+[
+ {
+  "slug": "privacy",
+  "title": "Website Privacy Notice",
+  "sourceUrl": "https://odernow.io/privacy.html",
+  "retrievedOn": "2026-12-18",
+  "blocks": [
+   {
+    "t": "h1",
+    "x": "Website Privacy Notice"
+   },
+   {
+    "t": "p",
+    "x": "Effective on the date this version is first published on odernow.io."
+   },
+   {
+    "t": "h2",
+    "x": "Who operates the website"
+   },
+   {
+    "t": "p",
+    "x": "Saurabh Singh, trading as OderNow, operates odernow.io as a sole proprietor in India."
+   },
+   {
+    "t": "address",
+    "x": "Shop No. 6, Kalash Residency, DGP Nagar, Ambad Link Rd, near Mauli Lawns, Murari Nagar, Nashik, Maharashtra 422010, India\n[privacy@odernow.io](mailto:privacy@odernow.io)"
+   },
+   {
+    "t": "p",
+    "x": "This notice covers the informational website and messages you choose to send to us. Merchant services and customer ordering will have separate notices when they become available."
+   },
+   {
+    "t": "h2",
+    "x": "Information we use"
+   },
+   {
+    "t": "p",
+    "x": "When your browser requests a page or file, our hosting provider, Vercel, receives technical information such as your IP address, the address requested, the date and time of the request, and information your browser sends with the request. Vercel uses technical information to deliver pages, maintain reliability, diagnose problems and protect the site against abuse."
+   },
+   {
+    "t": "p",
+    "x": "If you email us, we receive your email address, any name or contact details you provide, the message and any attachments. We use this information to communicate with you, respond to your request and keep the records needed to resolve it. Share only what we need to handle your request. Please do not email passwords, payment credentials, sensitive identity documents or other unnecessary sensitive information."
+   },
+   {
+    "t": "h2",
+    "x": "Service providers and processing locations"
+   },
+   {
+    "t": "p",
+    "x": "Vercel hosts the website and provides content delivery and security services. Its published data processing terms identify primary processing facilities in the United States, and Vercel and its service providers can process technical information in other countries. [Vercel’s Privacy Notice](https://vercel.com/legal/privacy-notice) describes its processing."
+   },
+   {
+    "t": "p",
+    "x": "Hostinger Mail handles email correspondence. Hostinger identifies France and Germany as the storage locations for its mailboxes and backups. Email delivery and security can involve other service providers and international processing. See [Hostinger Mail’s processing information](https://www.hostinger.com/support/hostinger-mail-data-location-backups-and-subprocessors/) for details."
+   },
+   {
+    "t": "p",
+    "x": "We may disclose relevant information where lawfully required or to establish, exercise or defend a legal claim. International processing is subject to applicable law and the relevant provider arrangements."
+   },
+   {
+    "t": "p",
+    "x": "We use Google Cloud storage in Mumbai for our website’s security records. We record a request identifier, the time, the requested website page or asset when recognised, the request method and the intended response status. Our own archive excludes query strings, form contents, IP addresses, authentication credentials and cookies. These records help us investigate errors and security incidents and respond to authorised requests."
+   },
+   {
+    "t": "h2",
+    "x": "How long information is kept"
+   },
+   {
+    "t": "p",
+    "x": "We retain our website request archive for at least 180 days. Records are scheduled for deletion after that period unless required for a security investigation or a legal obligation."
+   },
+   {
+    "t": "p",
+    "x": "We normally retain ordinary website correspondence for 12 months after the matter is resolved. We may keep relevant records longer where required by law, or where necessary to address a security incident or preserve evidence for a dispute."
+   },
+   {
+    "t": "p",
+    "x": "Website request and security records held by Vercel follow its service, security and legal retention criteria. Vercel says it deletes or anonymises personal information when it no longer needs it and protects residual copies when immediate deletion is impracticable. The 12-month correspondence period does not apply to these records. See [Vercel’s retention information](https://vercel.com/legal/privacy-notice#how-we-retain-your-information)."
+   },
+   {
+    "t": "p",
+    "x": "Hostinger Mail makes deleted messages in Trash recoverable for up to 30 days. Earlier permanent deletion can end that period. Backup copies are handled separately under Hostinger’s applicable terms. See [Hostinger’s mailbox deletion information](https://www.hostinger.com/support/1583473-how-to-recover-deleted-emails-in-hostinger-email/)."
+   },
+   {
+    "t": "h2",
+    "x": "Your requests and grievances"
+   },
+   {
+    "t": "p",
+    "x": "Saurabh Singh is the website privacy grievance officer. Email [privacy@odernow.io](mailto:privacy@odernow.io) to ask about your information, request access, correction or deletion where applicable, or raise a privacy concern. We may ask for the minimum information needed to verify your identity and locate the relevant record. We aim to acknowledge requests within two business days and resolve them within 30 calendar days of receipt, or sooner if law requires."
+   },
+   {
+    "t": "h2",
+    "x": "Security and notice updates"
+   },
+   {
+    "t": "p",
+    "x": "We use HTTPS for website delivery and restrict access to the privacy mailbox. We limit access to correspondence to people who need it for the request, security or a legal obligation."
+   },
+   {
+    "t": "p",
+    "x": "We publish revisions here and update the effective date when the notice changes. See the [Cookie and Tracking Notice](/cookies.html) for browser and provider processing."
+   }
+  ]
+ },
+ {
+  "slug": "terms",
+  "title": "Website Terms of Use",
+  "sourceUrl": "https://odernow.io/terms.html",
+  "retrievedOn": "2026-12-18",
+  "blocks": [
+   {
+    "t": "h1",
+    "x": "Website Terms of Use"
+   },
+   {
+    "t": "p",
+    "x": "Effective on the date this version is first published on odernow.io."
+   },
+   {
+    "t": "h2",
+    "x": "Operator and scope"
+   },
+   {
+    "t": "p",
+    "x": "Saurabh Singh, trading as OderNow, operates odernow.io as a sole proprietor in India."
+   },
+   {
+    "t": "address",
+    "x": "Shop No. 6, Kalash Residency, DGP Nagar, Ambad Link Rd, near Mauli Lawns, Murari Nagar, Nashik, Maharashtra 422010, India\n[privacy@odernow.io](mailto:privacy@odernow.io)"
+   },
+   {
+    "t": "p",
+    "x": "OderNow publishes this website for general information about hospitality technology it is developing. Pages and examples may describe planned or illustrated capabilities. Their availability can change and will be confirmed separately for any service offered."
+   },
+   {
+    "t": "p",
+    "x": "This website does not accept merchant registrations, orders, subscription purchases or payments. Browsing the website or sending an enquiry does not create a merchant-service, purchase or subscription agreement. Any future commercial service will have its own agreement and acceptance process."
+   },
+   {
+    "t": "h2",
+    "x": "Content and permitted use"
+   },
+   {
+    "t": "p",
+    "x": "You may browse and make ordinary copies for personal use or internal evaluation. The OderNow name, branding, artwork, text and other content are protected by applicable intellectual property law and may include material owned by third parties. Uses beyond this permission or an applicable legal exception require authorisation from the relevant rights holder."
+   },
+   {
+    "t": "h2",
+    "x": "Acceptable use"
+   },
+   {
+    "t": "p",
+    "x": "Use the website lawfully. Do not attempt unauthorised access, interfere with the website or its infrastructure, distribute malicious code, impersonate the operator, or infringe anyone’s rights."
+   },
+   {
+    "t": "h2",
+    "x": "Availability and external links"
+   },
+   {
+    "t": "p",
+    "x": "We may update, suspend or withdraw the website or its content. Product descriptions, examples and website availability may change. External links are provided for information. The organisations operating those services are responsible for their content and practices."
+   },
+   {
+    "t": "h2",
+    "x": "Liability and governing law"
+   },
+   {
+    "t": "p",
+    "x": "To the extent permitted by applicable law, we exclude liability for indirect losses arising from reliance on general website information or from temporary website unavailability. Mandatory statutory rights and liabilities remain in force."
+   },
+   {
+    "t": "p",
+    "x": "Indian law governs these terms, subject to the mandatory rights and rules that apply to you."
+   },
+   {
+    "t": "h2",
+    "x": "Contact and updates"
+   },
+   {
+    "t": "p",
+    "x": "For questions about these terms, email [privacy@odernow.io](mailto:privacy@odernow.io) or write to the correspondence address above. We publish revisions to these terms here with an updated effective date."
+   }
+  ]
+ },
+ {
+  "slug": "cookies",
+  "title": "Cookie and Tracking Notice",
+  "sourceUrl": "https://odernow.io/cookies.html",
+  "retrievedOn": "2026-12-18",
+  "blocks": [
+   {
+    "t": "h1",
+    "x": "Cookie and Tracking Notice"
+   },
+   {
+    "t": "p",
+    "x": "Effective on the date this version is first published on odernow.io."
+   },
+   {
+    "t": "h2",
+    "x": "Analytics and tracking"
+   },
+   {
+    "t": "p",
+    "x": "The public informational pages use no operator-installed analytics tags, advertising pixels, tag managers or session-recording scripts. Site images, fonts and styles are served from the website itself."
+   },
+   {
+    "t": "h2",
+    "x": "Technical processing and provider security"
+   },
+   {
+    "t": "p",
+    "x": "Your browser may cache site files to load pages efficiently. Vercel processes requests and may use necessary security mechanisms to protect the site. These can include provider-set cookies when a security challenge is applied. On protected review URLs, Vercel may also use a cookie to remember an authorised sign-in."
+   },
+   {
+    "t": "p",
+    "x": "See the [Website Privacy Notice](/privacy.html) for request information and processing purposes, and [Vercel’s Privacy Notice](https://vercel.com/legal/privacy-notice) for its own practices."
+   },
+   {
+    "t": "h2",
+    "x": "Browser settings and changes"
+   },
+   {
+    "t": "p",
+    "x": "You can manage cookies and cached files through your browser. Blocking required security or sign-in cookies may prevent access to protected pages. We will review the privacy implications of any future analytics or advertising tools and update the notice and any required controls before using them."
+   },
+   {
+    "t": "p",
+    "x": "Questions about this notice can be sent to [privacy@odernow.io](mailto:privacy@odernow.io)."
+   }
+  ]
+ },
+ {
+  "slug": "contact",
+  "title": "Contact OderNow",
+  "sourceUrl": "https://odernow.io/contact.html",
+  "retrievedOn": "2026-12-18",
+  "blocks": [
+   {
+    "t": "h1",
+    "x": "Contact OderNow"
+   },
+   {
+    "t": "p",
+    "x": "Effective on the date this version is first published on odernow.io."
+   },
+   {
+    "t": "h2",
+    "x": "Website operator"
+   },
+   {
+    "t": "p",
+    "x": "Saurabh Singh trades as OderNow, a sole proprietorship in India. For questions about this website, use the email or postal address below."
+   },
+   {
+    "t": "address",
+    "x": "Shop No. 6, Kalash Residency, DGP Nagar, Ambad Link Rd, near Mauli Lawns, Murari Nagar, Nashik, Maharashtra 422010, India\n[privacy@odernow.io](mailto:privacy@odernow.io)"
+   },
+   {
+    "t": "h2",
+    "x": "Privacy and grievances"
+   },
+   {
+    "t": "p",
+    "x": "Saurabh Singh is the website privacy grievance officer. Please describe the page or issue and what you would like us to do. The [Privacy Notice](/privacy.html) explains how we handle correspondence and requests."
+   },
+   {
+    "t": "h2",
+    "x": "Questions about a restaurant order"
+   },
+   {
+    "t": "p",
+    "x": "For an order placed directly with a restaurant, use the contact details on the restaurant’s receipt. This website takes no restaurant orders."
+   },
+   {
+    "t": "h2",
+    "x": "Protect your information"
+   },
+   {
+    "t": "p",
+    "x": "Please leave passwords, one-time codes, card details, bank statements and identity documents out of email. We do not need them to answer a website enquiry."
+   }
+  ]
+ },
+ {
+  "slug": "cancellations-refunds",
+  "title": "Cancellations and refunds",
+  "sourceUrl": "https://odernow.io/cancellations-refunds.html",
+  "retrievedOn": "2026-12-18",
+  "blocks": [
+   {
+    "t": "h1",
+    "x": "Cancellations and refunds"
+   },
+   {
+    "t": "p",
+    "x": "Effective on the date this version is first published on odernow.io."
+   },
+   {
+    "t": "h2",
+    "x": "Purchases on this website"
+   },
+   {
+    "t": "p",
+    "x": "You can explore OderNow without placing an order or starting a subscription. This website has no checkout, recurring charges or paid registrations. There is no website purchase to cancel or refund."
+   },
+   {
+    "t": "h2",
+    "x": "An unexpected charge"
+   },
+   {
+    "t": "p",
+    "x": "If you see an unfamiliar charge labelled OderNow, contact your bank or payment provider promptly. To help us identify a website issue, email [privacy@odernow.io](mailto:privacy@odernow.io) with the date, amount and the name shown on your statement. Do not send a statement, card number, PIN or one-time code."
+   },
+   {
+    "t": "h2",
+    "x": "Separate agreements"
+   },
+   {
+    "t": "p",
+    "x": "If you have a separate agreement for software services, refer to its cancellation terms and support contact. For a purchase from a restaurant, contact that restaurant using the details on its receipt. This page leaves your statutory rights unchanged."
+   }
+  ]
+ },
+ {
+  "slug": "delivery",
+  "title": "Delivery and fulfilment",
+  "sourceUrl": "https://odernow.io/delivery.html",
+  "retrievedOn": "2026-12-18",
+  "blocks": [
+   {
+    "t": "h1",
+    "x": "Delivery and fulfilment"
+   },
+   {
+    "t": "p",
+    "x": "Effective on the date this version is first published on odernow.io."
+   },
+   {
+    "t": "h2",
+    "x": "What this site provides"
+   },
+   {
+    "t": "p",
+    "x": "OderNow describes software for restaurants, cafés and other hospitality businesses. You can read about ordering, kitchen workflows and reporting here. Examples on this site use fictional data."
+   },
+   {
+    "t": "h2",
+    "x": "Software access"
+   },
+   {
+    "t": "p",
+    "x": "Opening this website or contacting us does not start a service or issue credentials. Any separate software agreement will specify the outlet, what is included, when access starts and how it will be supplied."
+   },
+   {
+    "t": "h2",
+    "x": "Shipping and food orders"
+   },
+   {
+    "t": "p",
+    "x": "This website ships no physical products and accepts no food orders. For delivery times, changes or problems with an order placed with a restaurant, contact the restaurant directly."
+   },
+   {
+    "t": "h2",
+    "x": "Questions"
+   },
+   {
+    "t": "p",
+    "x": "Use our [contact details](/contact.html) to reach the website operator."
+   }
+  ]
+ }
+]

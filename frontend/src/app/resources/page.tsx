@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { gate } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero, SectionHead, CtaBand } from "@/components/Sections";
 import { PrinterGuide, guides } from "@/components/Guides";
@@ -7,7 +8,7 @@ import { Reveal } from "@/components/Reveal";
 import { faqs } from "@/content/faq";
 import { products } from "@/content/products";
 
-export const metadata: Metadata = { title: "Resources", description: "Getting-started guidance, product education, printer compatibility guidance and FAQs.", alternates: { canonical: "/resources/" } };
+export const metadata: Metadata = gate({ title: "Resources", description: "Getting-started guidance, product education, printer compatibility guidance and FAQs.", alternates: { canonical: "/resources/" } });
 
 export default function Resources() {
   return (

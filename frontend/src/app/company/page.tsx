@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { gate } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero, SectionHead, CtaBand } from "@/components/Sections";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 
-export const metadata: Metadata = { title: "Company", description: "An overview of OderNow: what we build, how we work and where we are today.", alternates: { canonical: "/company/" } };
+export const metadata: Metadata = gate({ title: "Company", description: "An overview of OderNow: what we build, how we work and where we are today.", alternates: { canonical: "/company/" } });
 
 const links = [
   { href: "/about/", t: "About", d: "Mission, vision and hospitality philosophy." },

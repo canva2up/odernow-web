@@ -45,7 +45,7 @@ export const availability: Record<string, Capability> = {
   autoKitchenPrinting: { status: "planned", publicClaim: false },
   hardwareAdapters: { status: "planned", publicClaim: false },
   cloudToLocalPrinting: { status: "planned", publicClaim: false },
-  publicSignup: { status: "restricted", publicClaim: false, note: "Closed. Assisted onboarding only." },
+  publicSignup: { status: "restricted", publicClaim: false, note: "Self-service checkout exists only as a private, simulated preview." },
   forecasting: { status: "unknown", publicClaim: false },
   internationalMarkets: { status: "planned", publicClaim: false, note: "India is the initial market." },
 };
@@ -64,8 +64,8 @@ const publicLabel: Record<CapabilityStatus, string> = {
 export function statusLabel(key: CapabilityKey): string {
   const c = availability[key];
   if (!c) return publicLabel.unknown;
-  if (c.publicClaim && c.status === "approved") return publicLabel.approved;
-  return publicLabel[c.status];
+  if (c.status === "approved") return c.publicClaim ? publicLabel.approved : publicLabel["local-verified"];
+  return publicLabel[c.status] ?? publicLabel.unknown;
 }
 
 export function statusTone(key: CapabilityKey): "ok" | "warn" | "plan" | "muted" {

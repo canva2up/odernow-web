@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { gate } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero, SectionHead, CtaBand } from "@/components/Sections";
 import { SolutionsShowcase } from "@/components/home/SolutionsShowcase";
 import { Reveal } from "@/components/Reveal";
 import { solutions } from "@/content/solutions";
 
-export const metadata: Metadata = { title: "Solutions", description: "OderNow for restaurants, cafés and bakeries, quick service, cloud kitchens, hotels and resorts, multi-outlet and takeaway businesses.", alternates: { canonical: "/solutions/" } };
+export const metadata: Metadata = gate({ title: "Solutions", description: "OderNow for restaurants, cafés and bakeries, quick service, cloud kitchens, hotels and resorts, multi-outlet and takeaway businesses.", alternates: { canonical: "/solutions/" } });
 
 export default function SolutionsPage() {
   return (

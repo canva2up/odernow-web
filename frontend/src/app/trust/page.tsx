@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { gate } from "@/lib/seo";
 import { PageHero, SectionHead, CtaBand } from "@/components/Sections";
 import { TrustList } from "@/components/Blocks";
 import { Reveal } from "@/components/Reveal";
 
-export const metadata: Metadata = { title: "Trust", description: "How OderNow approaches access, merchant boundaries, reliable workflows and transparent availability.", alternates: { canonical: "/trust/" } };
+export const metadata: Metadata = gate({ title: "Trust", description: "How OderNow approaches access, merchant boundaries, reliable workflows and transparent availability.", alternates: { canonical: "/trust/" } });
 
 export default function Trust() {
   return (

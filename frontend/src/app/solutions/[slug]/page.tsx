@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { gate } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { solutions, getSolution } from "@/content/solutions";
@@ -13,7 +14,7 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = getSolution((await params).slug);
-  return s ? { title: s.name, description: s.intro, alternates: { canonical: `/solutions/${s.slug}/` } } : {};
+  return s ? gate({ title: s.name, description: s.intro, alternates: { canonical: `/solutions/${s.slug}/` } }) : {};
 }
 
 export default async function SolutionPage({ params }: { params: Promise<{ slug: string }> }) {

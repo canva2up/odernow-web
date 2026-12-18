@@ -66,6 +66,7 @@ export const solutionLinks: NavItem[] = [
   { label: "Cloud kitchens", href: "/solutions/cloud-kitchens/", desc: "Direct ordering and fulfilment.", icon: "cloud" },
   { label: "Hotels and resorts", href: "/solutions/hotels/", desc: "Configured room-service ordering.", icon: "hotel" },
   { label: "Multi-outlet businesses", href: "/solutions/multi-outlet/", desc: "Scoped outlets, central visibility.", icon: "outlets" },
+  { label: "Takeaway and delivery", href: "/solutions/takeaway-delivery/", desc: "Pickup and configured delivery.", icon: "truck" },
 ];
 
 export const footerGroups: { title: string; links: { label: string; href: string }[] }[] = [
@@ -88,6 +89,7 @@ export const footerGroups: { title: string; links: { label: string; href: string
       { label: "Quick service", href: "/solutions/quick-service/" },
       { label: "Cloud kitchens", href: "/solutions/cloud-kitchens/" },
       { label: "Hotels and resorts", href: "/solutions/hotels/" },
+      { label: "Multi-outlet", href: "/solutions/multi-outlet/" },
       { label: "Takeaway and delivery", href: "/solutions/takeaway-delivery/" },
     ],
   },
@@ -112,11 +114,16 @@ export const footerGroups: { title: string; links: { label: string; href: string
   },
 ];
 
-// Reserved for the existing approved legal pages. Content is never generated here.
-export const legalPages = [
-  { slug: "privacy", label: "Privacy" },
-  { slug: "terms", label: "Terms" },
-  { slug: "legal-notice", label: "Legal notice" },
+// The six currently published policy documents (odernow.io/*.html remain authoritative).
+// Preview routes show a reference copy for review only. "held" pages have no approved content.
+export const legalPages: { slug: string; label: string; publicUrl: string | null; footer: boolean }[] = [
+  { slug: "privacy", label: "Privacy notice", publicUrl: "https://odernow.io/privacy.html", footer: true },
+  { slug: "terms", label: "Terms of use", publicUrl: "https://odernow.io/terms.html", footer: true },
+  { slug: "cookies", label: "Cookies and tracking", publicUrl: "https://odernow.io/cookies.html", footer: true },
+  { slug: "contact", label: "Operator and grievances", publicUrl: "https://odernow.io/contact.html", footer: true },
+  { slug: "cancellations-refunds", label: "Cancellations and refunds", publicUrl: "https://odernow.io/cancellations-refunds.html", footer: true },
+  { slug: "delivery", label: "Delivery and fulfilment", publicUrl: "https://odernow.io/delivery.html", footer: true },
+  { slug: "legal-notice", label: "Legal notice", publicUrl: null, footer: false },
 ];
 
 export const marqueeWords = [

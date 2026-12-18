@@ -1,8 +1,9 @@
 import { Reveal } from "./Reveal";
+import { formatINR, termPrice, type PlanId, type Term } from "@/lib/commerce/engine";
 
 export const onboardingSteps = [
-  { title: "Explore the platform", text: "Browse products and solutions to see what fits your business." },
-  { title: "Discuss requirements", text: "Share your outlets, ordering modes, hardware and team with us." },
+  { title: "Choose your path", text: "Select a plan online, or talk to our team for an assisted quote." },
+  { title: "Confirm and pay", text: "Review your quote and agreements, then pay online or by verified transfer." },
   { title: "Configure the business", text: "We help set up menus, storefronts, outlets, roles and QR codes." },
   { title: "Prepare staff and operations", text: "Your team learns the workflows; printers and devices are reviewed." },
   { title: "Begin serving guests", text: "You go live only after readiness is confirmed and approved." },
@@ -44,13 +45,24 @@ export function TrustList() {
   );
 }
 
-// Recorded plan families. No entitlements or prices until the approved price book exists.
-export interface PlanFamily { id: string; name: string; for: string; text: string; price: null | { amount: number; currency: "INR" | "AED"; period: string } }
+// Plan families. Prices come from the REVIEW price book (proposed, not approved, before tax).
+export interface PlanFamily { id: PlanId; name: string; for: string; text: string }
 export const planFamilies: PlanFamily[] = [
-  { id: "starter", name: "Starter", for: "Single-outlet businesses", text: "For cafés, bakeries and restaurants starting with connected guest ordering and operations.", price: null },
-  { id: "growth", name: "Growth", for: "Growing operations", text: "For businesses running busier service, more staff roles or more than one outlet.", price: null },
-  { id: "enterprise", name: "Enterprise", for: "Groups and hotels", text: "For restaurant groups, hotels and resorts with multi-outlet and configured requirements.", price: null },
+  { id: "starter", name: "Starter", for: "Independent cafés and restaurants", text: "For cafés, bakeries and restaurants starting with connected guest ordering and operations." },
+  { id: "growth", name: "Growth", for: "Growing operations", text: "For busier restaurants and growing operators running more staff roles and brand features." },
+  { id: "enterprise", name: "Enterprise", for: "Hotels, chains and groups", text: "For hotels, resorts and restaurant groups with complex or multi-outlet requirements." },
 ];
+
+export function PlanPrice({ id, months = 12 }: { id: PlanId; months?: Term }) {
+  const tp = termPrice(id, months);
+  if (!tp) return <p className="plan-price" data-testid={`plan-price-${id}`}>Tailored quotation</p>;
+  return (
+    <p className="plan-price" data-testid={`plan-price-${id}`}>
+      <span className="plan-amount">{formatINR(tp.total)}</span> <span className="plan-per">for {months} months, paid upfront</span>
+      <span className="plan-eq">≈ {formatINR(tp.monthlyEquivalent)}/month equivalent · before applicable tax</span>
+    </p>
+  );
+}
 
 export function PlanFamilies() {
   return (
@@ -60,7 +72,7 @@ export function PlanFamilies() {
           <p className="plan-for">{p.for}</p>
           <h3 className="plan-name">{p.name}</h3>
           <p className="plan-text">{p.text}</p>
-          <p className="plan-price" data-testid={`plan-price-${p.id}`}>{p.price ? `${p.price.currency} ${p.price.amount}` : "Pricing on request"}</p>
+          <PlanPrice id={p.id} />
         </Reveal>
       ))}
     </div>

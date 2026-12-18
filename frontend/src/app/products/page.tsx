@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { gate } from "@/lib/seo";
 import Link from "next/link";
 import { products } from "@/content/products";
 import { PageHero, SectionHead, CtaBand } from "@/components/Sections";
@@ -6,7 +7,7 @@ import { Ecosystem } from "@/components/demos/Ecosystem";
 import { Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 
-export const metadata: Metadata = { title: "Products", description: "The connected OderNow platform: guest ordering, service operations, merchant operations, billing, storefronts, multi-outlet, printing and insights.", alternates: { canonical: "/products/" } };
+export const metadata: Metadata = gate({ title: "Products", description: "The connected OderNow platform: guest ordering, service operations, merchant operations, billing, storefronts, multi-outlet, printing and insights.", alternates: { canonical: "/products/" } });
 
 const tones = ["p-card-wine", "", "", "p-card-dark", "", "", "", "p-card-dark"];
 

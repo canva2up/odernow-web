@@ -1,4 +1,8 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+import { gate } from "@/lib/seo";
+
+export const metadata: Metadata = gate({ alternates: { canonical: "/" } });
 import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/Marquee";
 import { Ecosystem } from "@/components/demos/Ecosystem";
@@ -88,7 +92,7 @@ export default function Home() {
 
       <section className="section section-wine" aria-labelledby="steps-h" data-testid="section-onboarding">
         <div className="container">
-          <SectionHead light align="split" eyebrow="07 · From setup to service" title={<span id="steps-h">Assisted from first conversation to first guest.</span>} lede="There is no instant sign-up. We work with you to configure the business and confirm readiness before you serve." />
+          <SectionHead light align="split" eyebrow="07 · From setup to service" title={<span id="steps-h">From choosing a plan to your first guest.</span>} lede="Buy online or with our team. Either way, setup and readiness are confirmed before you serve." />
           <OnboardingSteps />
         </div>
       </section>
@@ -130,11 +134,11 @@ export default function Home() {
 
       <section className="section" aria-labelledby="plans-h" data-testid="section-plans">
         <div className="container">
-          <SectionHead align="split" eyebrow="12 · Plans" title={<span id="plans-h">A subscription shaped around your business.</span>} lede="OderNow is subscription-based. Plans are discussed with you, based on your outlets and requirements. We publish prices only once the official price book is approved." />
+          <SectionHead align="split" eyebrow="12 · Plans" title={<span id="plans-h">A subscription shaped around your business.</span>} lede="Transparent subscription plans paid upfront for the service term. Proposed prices shown for review, before applicable tax." />
           <PlanFamilies />
           <Reveal className="plans-actions">
-            <Link className="btn btn-primary btn-lg" href="/pricing/" data-testid="home-pricing-link">How pricing works</Link>
-            <Link className="btn btn-outline btn-lg" href="/getting-started/">Discuss your requirements</Link>
+            <Link className="btn btn-primary btn-lg" href="/pricing/" data-testid="home-pricing-link">See plans and pricing</Link>
+            <Link className="btn btn-outline btn-lg" href="/contact/">Talk to sales</Link>
           </Reveal>
         </div>
       </section>

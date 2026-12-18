@@ -115,8 +115,12 @@ export function Hero() {
                   data-state={i < active ? "done" : i === active ? "active" : "next"}
                   onClick={() => select(i)}
                   onKeyDown={(e) => {
-                    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); select((i + 1) % stages.length); (e.currentTarget.parentElement?.nextElementSibling?.querySelector("button") as HTMLElement | null)?.focus(); }
-                    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); select((i - 1 + stages.length) % stages.length); (e.currentTarget.parentElement?.previousElementSibling?.querySelector("button") as HTMLElement | null)?.focus(); }
+                    const tabs = e.currentTarget.closest('[role="tablist"]')?.querySelectorAll<HTMLElement>('[role="tab"]');
+                    const move = (n: number) => { e.preventDefault(); select(n); tabs?.[n]?.focus(); };
+                    if (e.key === "ArrowRight" || e.key === "ArrowDown") move((i + 1) % stages.length);
+                    if (e.key === "ArrowLeft" || e.key === "ArrowUp") move((i - 1 + stages.length) % stages.length);
+                    if (e.key === "Home") move(0);
+                    if (e.key === "End") move(stages.length - 1);
                   }}
                   data-testid={`hero-stage-${st.id}`}
                 >

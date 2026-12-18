@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { gate } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero, SectionHead, CtaBand } from "@/components/Sections";
 import { PrinterGuide } from "@/components/Guides";
 import { FaqList } from "@/components/FaqList";
 import { Reveal } from "@/components/Reveal";
 
-export const metadata: Metadata = { title: "Support", description: "How OderNow merchant support works, plus access recovery and printer guidance.", alternates: { canonical: "/support/" } };
+export const metadata: Metadata = gate({ title: "Support", description: "How OderNow merchant support works, plus access recovery and printer guidance.", alternates: { canonical: "/support/" } });
 
 const sfaq = [
   { topic: "s", q: "A staff member can't sign in. What should I do?", a: "The business owner or manager can review the staff member's role and outlet access in the merchant workspace. If the owner can't sign in, contact OderNow merchant support through your onboarding channel." },

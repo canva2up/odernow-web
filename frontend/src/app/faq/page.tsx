@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { gate } from "@/lib/seo";
 import { PageHero, SectionHead, CtaBand } from "@/components/Sections";
 import { FaqList } from "@/components/FaqList";
 import { faqs } from "@/content/faq";
 
-export const metadata: Metadata = { title: "FAQ", description: "Answers about business types, ordering modes, hardware, staff access, outlets, onboarding, pricing, support and availability.", alternates: { canonical: "/faq/" } };
+export const metadata: Metadata = gate({ title: "FAQ", description: "Answers about business types, ordering modes, hardware, staff access, outlets, onboarding, pricing, support and availability.", alternates: { canonical: "/faq/" } });
 
 export default function FaqPage() {
   return (
