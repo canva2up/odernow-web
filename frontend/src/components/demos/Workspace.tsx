@@ -36,7 +36,7 @@ export function Workspace() {
           <p className="h4">{t.label}</p>
           <span className="tag-illustrative">Illustrative · fictional data</span>
         </div>
-        <div className="table-scroll" tabIndex={0} aria-label={`${t.label} table`}>
+        <div className="table-scroll" role="region" tabIndex={0} aria-label={`${t.label} table`}>
           <table className="ws-table">
             <thead><tr>{t.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
             <tbody>

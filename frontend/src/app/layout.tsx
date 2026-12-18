@@ -9,6 +9,7 @@ import "@/styles/pages.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { MotionProvider } from "@/components/MotionProvider";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -27,9 +28,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript><style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style></noscript>
         <a href="#main" className="skip-link" data-testid="skip-link">Skip to content</a>
         <SmoothScroll />
-        <Header />
-        <main id="main" tabIndex={-1}>{children}</main>
-        <Footer />
+        <MotionProvider>
+          <Header />
+          <main id="main" tabIndex={-1}>{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

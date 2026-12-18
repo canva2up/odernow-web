@@ -54,7 +54,7 @@ export default function PricingPage() {
         <div className="container">
           <SectionHead eyebrow="Comparison" title={<span id="cmp2-h">Compared honestly.</span>} lede="This table is ready for approved commercial data. Until then, it shows exactly what we can say." />
           <Reveal className="compare-wrap">
-            <div className="table-scroll" tabIndex={0} aria-label="Plan comparison">
+            <div className="table-scroll" role="region" tabIndex={0} aria-label="Plan comparison">
               <table className="compare" data-testid="pricing-compare">
                 <caption>All prices: on request. No discounts, offers or tax figures are published.</caption>
                 <thead><tr><th scope="col">Capability</th><th scope="col">Starter</th><th scope="col">Growth</th><th scope="col">Enterprise</th></tr></thead>

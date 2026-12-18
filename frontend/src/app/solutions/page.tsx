@@ -26,7 +26,7 @@ export default function SolutionsPage() {
         <div className="container">
           <SectionHead eyebrow="At a glance" title={<span id="cmp-h">What matters most, by type.</span>} />
           <Reveal className="compare-wrap">
-            <div className="table-scroll" tabIndex={0} aria-label="Business types compared">
+            <div className="table-scroll" role="region" tabIndex={0} aria-label="Business types compared">
               <table className="compare">
                 <caption>Focus areas are typical, not fixed. We confirm your setup during consultation.</caption>
                 <thead><tr><th scope="col">Business type</th><th scope="col">Typical focus</th><th scope="col">Be aware</th></tr></thead>

@@ -28,9 +28,20 @@ Truthful claims only (Pricing on request, no fake stats/logos/certs, illustrativ
 - Enquiry form demo with all states (nothing is sent)
 - Docs: README, ROUTES, ASSETS, INTEGRATION (CSP, enquiry contract), STATUS
 
+## Implemented (2026-12-18)
+- Accessibility and speed audit:
+  - axe: 0 violations on all 31 pages at 1440 and 390 px.
+  - Lighthouse: accessibility 100 and best practices 100 on 14 key pages; performance 89–100.
+  - Fixes: contrast, footer nav semantics, live-region noise, labelled table regions, responsive images and hero preload, lazy-loaded motion features.
+  - Audit scripts are in frontend/scripts/audit.
+- Order Journey on the homepage, inside the ecosystem section:
+  - A scroll-linked brass dot travels a wine thread from the guest's phone (order placed) to the kitchen screen (New → Preparing → Ready) to the owner's reports (orders today 47 → 48).
+  - It uses a horizontal wave on desktop and a vertical line on phones.
+  - With reduced motion, everything shows in its finished state.
+
 ## Backlog
 - P0: approved logo, legal URLs, capability registry review, sign-in/enquiry destinations (owner approval)
-- P1: axe/Lighthouse audit, full viewport matrix, lint/test scripts, CSP hashes
+- P1: manual screen-reader pass, photo-hero LCP under 2.5 s (critical CSS), lint/test scripts, CSP hashes
 - P2: locale/RTL scaffolding, real product captures, price book components once approved
 
 ## Next tasks

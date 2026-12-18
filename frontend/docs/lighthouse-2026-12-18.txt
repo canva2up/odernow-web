@@ -1,0 +1,16 @@
+route perf a11y bp seo LCP CLS TBT
+/ 97 100 100 66 2.3 s 0.058 20 ms
+/products/ 100 100 100 66 1.5 s 0.012 60 ms
+/products/guest-ordering/ 96 100 100 69 2.6 s 0.012 50 ms
+/products/service-operations/ 92 100 100 69 3.3 s 0.016 60 ms
+/products/printing-hardware/ 94 100 100 69 3.0 s 0 30 ms
+/solutions/ 89 100 100 69 3.6 s 0 110 ms
+/solutions/hotels/ 98 100 100 69 2.2 s 0.038 80 ms
+/solutions/restaurants/ 95 100 100 69 2.8 s 0.038 120 ms
+/pricing/ 100 100 100 66 1.4 s 0.038 60 ms
+/getting-started/ 97 100 100 69 2.5 s 0.02 40 ms
+/contact/ 97 100 100 66 1.4 s 0.042 170 ms
+/about/ 97 100 100 69 2.6 s 0.015 40 ms
+/resources/ 94 100 100 69 3.1 s 0 70 ms
+/faq/ 100 100 100 66 1.4 s 0.018 60 ms
+DONE

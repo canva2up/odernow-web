@@ -5,6 +5,7 @@ import { solutions, getSolution } from "@/content/solutions";
 import { PageHero, SectionHead, CtaBand, RelatedProducts } from "@/components/Sections";
 import { Demo } from "@/components/demos/Demo";
 import { Reveal, MaskReveal } from "@/components/Reveal";
+import { srcSet } from "@/lib/img";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -66,7 +67,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
               <p>{s.example.line}</p>
               <p className="small">A fictional business created for illustration. Not a customer.</p>
             </Reveal>
-            <MaskReveal className="ph-media"><img src={s.image} alt={s.imageAlt} width={1264} height={848} loading="lazy" /></MaskReveal>
+            <MaskReveal className="ph-media"><img src={s.image} srcSet={srcSet(s.image)} sizes="(min-width: 900px) 35vw, 100vw" alt={s.imageAlt} width={1264} height={848} loading="lazy" /></MaskReveal>
             <p className="notice">{s.note}</p>
           </div>
           <div>

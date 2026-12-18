@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { preload } from "react-dom";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
+import { srcSet } from "@/lib/img";
 import { products } from "@/content/products";
 import { statusLabel, statusTone, type CapabilityKey } from "@/content/availability";
 
@@ -58,9 +60,11 @@ export function RelatedProducts({ slugs }: { slugs: string[] }) {
 }
 
 export function PageHero({ eyebrow, title, lede, image, imageAlt, variant = "split", children }: { eyebrow: string; title: string; lede: string; image?: string; imageAlt?: string; variant?: "split" | "overlay" | "stacked" | "type"; children?: React.ReactNode }) {
+  const sizes = variant === "overlay" ? "(max-width: 640px) 640px, 100vw" : "(min-width: 900px) 45vw, 640px";
+  if (image && variant !== "type") preload(image, { as: "image", imageSrcSet: srcSet(image), imageSizes: sizes, fetchPriority: "high" });
   return (
     <section className={`page-hero ph-${variant}`} data-testid="page-hero">
-      {variant === "overlay" && image && <img className="ph-bg" src={image} alt={imageAlt ?? ""} width={1264} height={848} />}
+      {variant === "overlay" && image && <img className="ph-bg" src={image} srcSet={srcSet(image)} sizes={sizes} alt={imageAlt ?? ""} width={1264} height={848} fetchPriority="high" />}
       <div className="container ph-grid">
         <div className="ph-copy">
           <p className="eyebrow">{eyebrow}</p>
@@ -70,7 +74,7 @@ export function PageHero({ eyebrow, title, lede, image, imageAlt, variant = "spl
         </div>
         {image && variant !== "overlay" && variant !== "type" && (
           <div className="ph-media">
-            <img src={image} alt={imageAlt ?? ""} width={1264} height={848} />
+            <img src={image} srcSet={srcSet(image)} sizes={sizes} alt={imageAlt ?? ""} width={1264} height={848} fetchPriority="high" />
           </div>
         )}
       </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, SectionHead, CtaBand } from "@/components/Sections";
 import { Reveal, MaskReveal } from "@/components/Reveal";
+import { srcSet } from "@/lib/img";
 
 export const metadata: Metadata = { title: "About", description: "OderNow's mission, vision and hospitality philosophy.", alternates: { canonical: "/about/" } };
 
@@ -22,7 +23,7 @@ export default function About() {
 
       <section className="section section-paper2" aria-labelledby="ph-h">
         <div className="container split-2">
-          <MaskReveal className="ph-media"><img src="/assets/images/kitchen.webp" alt="A chef plating a dish at the kitchen pass" width={1264} height={848} loading="lazy" /></MaskReveal>
+          <MaskReveal className="ph-media"><img src="/assets/images/kitchen.webp" srcSet={srcSet("/assets/images/kitchen.webp")} sizes="(min-width: 900px) 45vw, 100vw" alt="A chef plating a dish at the kitchen pass" width={1264} height={848} loading="lazy" /></MaskReveal>
           <div>
             <SectionHead eyebrow="Philosophy" title={<span id="ph-h">An ecosystem, not a QR menu.</span>} />
             <Reveal className="prose">

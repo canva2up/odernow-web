@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ease } from "../Reveal";
 
 type Stage = 0 | 1 | 2;
@@ -44,14 +44,14 @@ export function OpsBoard() {
             <p className="ops-col-head">{c}<span>{tickets.filter((t) => t.stage === ci).length}</span></p>
             <AnimatePresence initial={false}>
               {tickets.filter((t) => t.stage === ci).map((t) => (
-                <motion.article key={t.id} layout className="ticket" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.94 }} transition={{ duration: 0.35, ease }}>
+                <m.article key={t.id} layout className="ticket" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.94 }} transition={{ duration: 0.35, ease }}>
                   <header><b>{t.where}</b><span>{t.source} · {t.mins} min</span></header>
                   <ul>{t.items.map((i) => <li key={i}>{i}</li>)}</ul>
                   {t.note && <p className="ticket-note">{t.note}</p>}
                   <button className="ticket-bump" onClick={() => bump(t)} data-testid={`kds-bump-${t.id}`}>
                     {t.stage === 0 ? "Start preparing" : t.stage === 1 ? "Mark ready" : "Mark served"}
                   </button>
-                </motion.article>
+                </m.article>
               ))}
             </AnimatePresence>
           </div>

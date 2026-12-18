@@ -32,8 +32,8 @@ export default function ProductsPage() {
             {products.map((p, i) => (
               <Reveal key={p.slug} delay={(i % 3) * 0.06} className={`p-card ${tones[i]}`}>
                 <Link href={`/products/${p.slug}/`} style={{ display: "contents" }} data-testid={`product-card-${p.slug}`}>
-                  <span className="p-num" aria-hidden="true">0{i + 1}</span>
-                  {i === 0 && <img className="p-card-img" src="/assets/images/hero-guest.webp" alt="" width={848} height={1264} loading="lazy" />}
+                  <span className="p-num" aria-hidden="true" data-n={`0${i + 1}`} />
+                  {i === 0 && <img className="p-card-img" src="/assets/images/hero-guest-640.webp" alt="" width={848} height={1264} loading="lazy" />}
                   <span><small>{p.eyebrow}</small><b>{p.name}</b></span>
                   <span><p>{p.intro}</p><span className="link-arrow" style={{ color: "inherit" }}>Explore <Icon name="arrow" size={16} /></span></span>
                 </Link>

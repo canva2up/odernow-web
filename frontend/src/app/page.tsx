@@ -10,12 +10,14 @@ import { OutletSwitcher } from "@/components/demos/OutletSwitcher";
 import { PrintingEcosystem } from "@/components/demos/PrintingEcosystem";
 import { InsightsDemo } from "@/components/demos/BillingInsights";
 import { SolutionsShowcase } from "@/components/home/SolutionsShowcase";
+import { OrderJourney } from "@/components/home/OrderJourney";
 import { SectionHead, CtaBand } from "@/components/Sections";
 import { OnboardingSteps, TrustList, PlanFamilies } from "@/components/Blocks";
 import { FaqList } from "@/components/FaqList";
 import { MaskReveal, Reveal } from "@/components/Reveal";
 import { Icon } from "@/components/Icon";
 import { faqs } from "@/content/faq";
+import { srcSet } from "@/lib/img";
 
 export default function Home() {
   return (
@@ -27,6 +29,7 @@ export default function Home() {
         <div className="container">
           <SectionHead align="split" eyebrow="01 · A connected ecosystem" title={<span id="eco-h">One order. Every person who touches it.</span>} lede="Guests, restaurant teams and business operators usually work in separate tools. OderNow connects them around the same order, so information moves instead of being re-typed." />
           <Ecosystem />
+          <OrderJourney />
         </div>
       </section>
 
@@ -45,7 +48,7 @@ export default function Home() {
             </Reveal>
           </div>
           <div className="guest-stage">
-            <MaskReveal className="guest-photo"><img src="/assets/images/cafe.webp" alt="A barista handing a takeaway coffee to a guest at a bakery counter" width={1264} height={848} loading="lazy" /></MaskReveal>
+            <MaskReveal className="guest-photo"><img src="/assets/images/cafe.webp" srcSet={srcSet("/assets/images/cafe.webp")} sizes="(min-width: 900px) 40vw, 100vw" alt="A barista handing a takeaway coffee to a guest at a bakery counter" width={1264} height={848} loading="lazy" /></MaskReveal>
             <Reveal className="guest-phone" delay={0.15}><GuestPhone /></Reveal>
           </div>
         </div>
@@ -55,7 +58,7 @@ export default function Home() {
         <div className="container">
           <div className="ops-intro">
             <SectionHead light eyebrow="03 · Hospitality operations" title={<span id="ops-h">Floor, kitchen and cashier, finally on the same page.</span>} lede="Staff ordering, kitchen workflows, live orders, tables and running bills share one flow. Try it: move a ticket and watch who acts next." />
-            <MaskReveal className="ops-photo"><img src="/assets/images/kitchen.webp" alt="A chef plating at the pass in a busy professional kitchen" width={1264} height={848} loading="lazy" /></MaskReveal>
+            <MaskReveal className="ops-photo"><img src="/assets/images/kitchen.webp" srcSet={srcSet("/assets/images/kitchen.webp")} sizes="(min-width: 900px) 40vw, 100vw" alt="A chef plating at the pass in a busy professional kitchen" width={1264} height={848} loading="lazy" /></MaskReveal>
           </div>
           <Reveal><OpsBoard /></Reveal>
           <p className="fine on-dark">OderNow is not presented as a complete POS replacement. Automatic kitchen printing is a planned capability.</p>

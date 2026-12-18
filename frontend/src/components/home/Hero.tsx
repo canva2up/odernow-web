@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, m, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Icon } from "../Icon";
 import { StageScreen, stages } from "./StageScreens";
 import { ease } from "../Reveal";
@@ -72,24 +72,24 @@ export function Hero() {
         </div>
 
         <div className="hero-visual" onPointerMove={onMove} onPointerLeave={onLeave}>
-          <motion.div className="hero-photo" style={{ y: photoY }}>
-            <motion.img src="/assets/images/hero-guest.webp" alt="A guest at a warm, contemporary restaurant browsing a merchant-branded menu on her phone" width={848} height={1264} style={{ scale: photoScale }} fetchPriority="high" />
+          <m.div className="hero-photo" style={{ y: photoY }}>
+            <m.img src="/assets/images/hero-guest.webp" srcSet="/assets/images/hero-guest-320.webp 320w, /assets/images/hero-guest-640.webp 640w, /assets/images/hero-guest.webp 848w" sizes="(min-width: 900px) 34vw, 86vw" alt="A guest at a warm, contemporary restaurant browsing a merchant-branded menu on her phone" width={848} height={1264} style={{ scale: photoScale }} fetchPriority="high" />
             <span className="hero-photo-caption">Guest · Table 7</span>
-          </motion.div>
-          <motion.div className="hero-device" style={{ rotateX: rx, rotateY: ry }} initial={reduce ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.55, ease }}>
+          </m.div>
+          <m.div className="hero-device" style={{ rotateX: rx, rotateY: ry }} initial={reduce ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.55, ease }}>
             <div className="device-chrome">
               <span className="device-dots"><i /><i /><i /></span>
               <span className="device-title">{s.surface}</span>
               <span className="tag-illustrative">Illustrative</span>
             </div>
-            <div className="device-body" aria-live="polite">
+            <div className="device-body" aria-live={playing ? "off" : "polite"}>
               <AnimatePresence initial={false}>
-                <motion.div key={s.id} className="device-screen" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10, position: "absolute" }} transition={{ duration: 0.45, ease }}>
+                <m.div key={s.id} className="device-screen" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10, position: "absolute" }} transition={{ duration: 0.45, ease }}>
                   <StageScreen id={s.id} />
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
-          </motion.div>
+          </m.div>
           <svg className="hero-thread" viewBox="0 0 400 300" aria-hidden="true">
             <path d="M10 280 C 120 260, 160 120, 390 30" />
           </svg>
@@ -130,7 +130,7 @@ export function Hero() {
               </li>
             ))}
           </ol>
-          <div id="stage-detail" className="stage-detail" role="tabpanel" aria-live="polite" data-testid="hero-stage-detail">
+          <div id="stage-detail" className="stage-detail" role="tabpanel" aria-live={playing ? "off" : "polite"} data-testid="hero-stage-detail">
             <p className="stage-detail-title">{s.title}</p>
             <p className="stage-detail-text">{s.text}</p>
           </div>

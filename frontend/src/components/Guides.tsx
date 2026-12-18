@@ -13,7 +13,7 @@ export const printerRows = [
 export function PrinterGuide() {
   return (
     <Reveal className="compare-wrap">
-      <div className="table-scroll" tabIndex={0} aria-label="Printer compatibility guidance">
+      <div className="table-scroll" role="region" tabIndex={0} aria-label="Printer compatibility guidance">
         <table className="compat" data-testid="printer-guide">
           <caption className="sr-only">Printer compatibility pathways and their status</caption>
           <thead><tr><th scope="col">Pathway</th><th scope="col">Typical hardware</th><th scope="col">Status</th><th scope="col">Limitations</th></tr></thead>

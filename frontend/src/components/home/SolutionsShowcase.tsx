@@ -4,6 +4,7 @@ import { useState } from "react";
 import { solutions } from "@/content/solutions";
 import { Icon } from "../Icon";
 import { MaskReveal, Reveal } from "../Reveal";
+import { srcSet, thumb } from "@/lib/img";
 
 const featured = ["restaurants", "hotels"];
 
@@ -18,7 +19,7 @@ export function SolutionsShowcase() {
       <div className="sol-feature">
         {big.map((s, i) => (
           <Link key={s.slug} href={`/solutions/${s.slug}/`} className={`sol-big sol-big-${i}`} data-testid={`solution-feature-${s.slug}`}>
-            <MaskReveal className="sol-big-media"><img src={s.image} alt={s.imageAlt} width={1264} height={848} loading="lazy" /></MaskReveal>
+            <MaskReveal className="sol-big-media"><img src={s.image} srcSet={srcSet(s.image)} sizes="(min-width: 900px) 55vw, 100vw" alt={s.imageAlt} width={1264} height={848} loading="lazy" /></MaskReveal>
             <span className="sol-big-text">
               <small>{s.eyebrow}</small>
               <b>{s.name}</b>
@@ -33,7 +34,7 @@ export function SolutionsShowcase() {
         <Reveal className="sol-index-media" >
           <div className="sol-index-frame" aria-hidden="true">
             {rest.map((s) => (
-              <img key={s.slug} src={s.image} alt="" data-on={s.slug === current.slug} width={1264} height={848} loading="lazy" />
+              <img key={s.slug} src={s.image} srcSet={srcSet(s.image)} sizes="40vw" alt="" data-on={s.slug === current.slug} width={1264} height={848} loading="lazy" />
             ))}
             <span className="sol-index-cap">{current.example.name} · {current.example.kind}</span>
           </div>
@@ -46,7 +47,7 @@ export function SolutionsShowcase() {
                 <span className="sol-row-num">0{i + 3}</span>
                 <span className="sol-row-name">{s.name}</span>
                 <span className="sol-row-text">{s.intro}</span>
-                <img className="sol-row-thumb" src={s.image} alt="" width={1264} height={848} loading="lazy" />
+                <img className="sol-row-thumb" src={thumb(s.image)} alt="" width={320} height={214} loading="lazy" />
                 <Icon name="arrow" className="sol-row-arrow" />
               </Link>
             </li>

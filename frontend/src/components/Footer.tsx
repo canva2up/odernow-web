@@ -19,23 +19,23 @@ export function Footer() {
 
         <div className="footer-groups">
           {footerGroups.map((g) => (
-            <details key={g.title} className="footer-group" open>
-              <summary>{g.title}</summary>
+            <nav key={g.title} className="footer-group" aria-label={`${g.title} links`}>
+              <h2 className="footer-title">{g.title}</h2>
               <ul>
                 {g.links.map((l) => (
                   <li key={l.href}><Link href={l.href}>{l.label}</Link></li>
                 ))}
               </ul>
-            </details>
+            </nav>
           ))}
-          <details className="footer-group" open>
-            <summary>Legal</summary>
+          <nav className="footer-group" aria-label="Legal links">
+            <h2 className="footer-title">Legal</h2>
             <ul>
               {legalPages.map((l) => (
                 <li key={l.slug}><Link href={`/legal/${l.slug}/`}>{l.label}</Link></li>
               ))}
             </ul>
-          </details>
+          </nav>
         </div>
 
         <p className="footer-giant" aria-hidden="true">{site.tagline}</p>
