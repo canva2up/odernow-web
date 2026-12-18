@@ -1,4 +1,7 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Page not found", robots: { index: false, follow: false } };
 
 export default function NotFound() {
   return (
@@ -9,6 +12,7 @@ export default function NotFound() {
       <div style={{ display: "flex", gap: "var(--s3)", flexWrap: "wrap" }}>
         <Link className="btn btn-primary btn-lg" href="/">Back to home</Link>
         <Link className="btn btn-outline btn-lg" href="/products/">Explore Products</Link>
+        <Link className="btn btn-outline btn-lg" href="/support/">Get help</Link>
       </div>
     </section>
   );

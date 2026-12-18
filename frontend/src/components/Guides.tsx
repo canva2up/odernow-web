@@ -23,9 +23,3 @@ export function PrinterGuide() {
     </Reveal>
   );
 }
-
-export const guides = [
-  { t: "Preparing for onboarding", steps: ["List your outlets and their ordering modes", "Gather your current menu with variants and add-ons", "Note your staff roles and who needs access where", "Photograph key dishes in good, natural light"] },
-  { t: "Setting up your menu well", steps: ["Group items into clear categories", "Use variants for sizes, modifiers for add-ons", "Write short, appetising descriptions", "Mark items unavailable rather than deleting them"] },
-  { t: "Getting your kitchen ready", steps: ["Choose a browser-capable screen for the kitchen display", "Decide which stations see which items", "List your printers by model and connection", "Run a practice service before going live"] },
-];

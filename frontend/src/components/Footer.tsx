@@ -29,7 +29,7 @@ export function Footer() {
             </nav>
           ))}
           <nav className="footer-group" aria-label="Legal links">
-            <h2 className="footer-title">Legal</h2>
+            <h2 className="footer-title"><Link href="/legal/" data-testid="footer-legal-hub">Legal</Link></h2>
             <ul>
               {legalPages.filter((l) => l.footer).map((l) => (
                 <li key={l.slug}><Link href={`/legal/${l.slug}/`}>{l.label}</Link></li>

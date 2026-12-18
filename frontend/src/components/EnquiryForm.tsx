@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Field = "business" | "type" | "outlets" | "region" | "name" | "email" | "phone";
 type Values = Record<Field, string> & { interests: string[]; method: string; consent: boolean };
@@ -33,6 +33,12 @@ export function EnquiryForm({ showKinds = false }: { showKinds?: boolean }) {
   const [touched, setTouched] = useState<Partial<Record<string, boolean>>>({});
   const [state, setState] = useState<"idle" | "loading" | "error" | "done">("idle");
   const [simulateError, setSimulateError] = useState(false);
+  // Links such as /contact/?type=support open the matching enquiry type.
+  useEffect(() => {
+    if (!showKinds) return;
+    const t = new URLSearchParams(window.location.search).get("type");
+    if (t && t in kinds) setKind(t as EnquiryKind);
+  }, [showKinds]);
   const errors = validate(v);
   const show = (f: string) => (touched[f] || state !== "idle") && errors[f as Field];
 

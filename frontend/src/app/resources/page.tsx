@@ -2,27 +2,29 @@ import type { Metadata } from "next";
 import { gate } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero, SectionHead, CtaBand } from "@/components/Sections";
-import { PrinterGuide, guides } from "@/components/Guides";
+import { PrinterGuide } from "@/components/Guides";
+import { guides } from "@/content/guides";
 import { FaqList } from "@/components/FaqList";
 import { Reveal } from "@/components/Reveal";
 import { faqs } from "@/content/faq";
 import { products } from "@/content/products";
 
-export const metadata: Metadata = gate({ title: "Resources", description: "Getting-started guidance, product education, printer compatibility guidance and FAQs.", alternates: { canonical: "/resources/" } });
+export const metadata: Metadata = gate({ title: "Resources", description: "Practical guides for QR tables, menus, kitchen tickets, pickup, billing and new outlets, plus product education and printer guidance.", alternates: { canonical: "/resources/" } });
 
 export default function Resources() {
   return (
     <>
       <PageHero variant="stacked" image="/assets/images/cafe.webp" imageAlt="A café counter in morning light" eyebrow="Resources" title="Practical guidance for hospitality teams." lede="How to prepare, how the products work, and what to know about printers. Updated only with verified information." />
 
-      <section className="section section-paper2" aria-labelledby="g-h">
+      <section id="guides" className="section section-paper2" aria-labelledby="g-h">
         <div className="container">
-          <SectionHead eyebrow="Getting started guides" title={<span id="g-h">Before you go live.</span>} />
-          <div className="guides">
+          <SectionHead align="split" eyebrow="Guides" title={<span id="g-h">Practical guides for your team.</span>} lede="Short, plain guidance for the jobs you'll do in your first weeks. Exact screens and options are confirmed with you during onboarding." />
+          <ul className="guide-cards" data-testid="guide-list">
             {guides.map((g, i) => (
-              <Reveal key={g.t} delay={i * 0.08} className="guide"><h3>{g.t}</h3><ol>{g.steps.map((s) => <li key={s}>{s}</li>)}</ol></Reveal>
+              <Reveal as="li" key={g.slug} delay={i * 0.05}><Link href={`/resources/guides/${g.slug}/`} className="guide-card" data-testid={`guide-${g.slug}`}><small>{g.topic} · {g.minutes} min read</small><b>{g.title}</b><span>{g.summary}</span></Link></Reveal>
             ))}
-          </div>
+          </ul>
+          <p className="fine" style={{ marginTop: "var(--s8)" }}>New to OderNow? <Link className="link-btn" href="/how-it-works/">Follow one order through the platform</Link>.</p>
         </div>
       </section>
 

@@ -46,12 +46,13 @@ export const addOns = [
 ];
 
 export const competitors = [
-  { name: "Petpooja", position: "Cloud billing, inventory, CRM and reports, with add-ons including digital ordering and KDS.", pricing: "Official pricing page offers annual and monthly options across Basic, Core and Growth Scale, with a localised-pricing caveat. No reliable INR figure extracted.", url: "https://www.petpooja.com/poss/pricing" },
-  { name: "Dotpe", position: "Restaurant ordering, billing, inventory and CRM.", pricing: "Price based on requirements; the site directs merchants to contact the vendor.", url: "https://business.dotpe.in/" },
-  { name: "UrbanPiper", position: "Delivery-channel and POS integration-focused suite.", pricing: "Tailored pricing by products, regions and scope.", url: "https://www.urbanpiper.com/" },
-  { name: "Gofrugal", position: "Restaurant POS, recipe and inventory, and reports.", pricing: "Official restaurant FAQ says it starts at ₹500 per user per month. A per-user rate is not directly comparable with a per-outlet plan.", url: "https://www.gofrugal.com/restaurant/restaurant-pos-software/" },
-  { name: "Restroworks", position: "Enterprise and multi-location restaurant suite, demo-led.", pricing: "No comparable INR rate verified.", url: "https://www.restroworks.com/large-chain-restaurant-software/" },
-  { name: "Orderlina", position: "International digital-menu, table QR and online-ordering product.", pricing: "Free and USD 19/month Pro plans, billed monthly. India-specific scope not verified.", url: "https://orderlina.com/en/pricing" },
+  { name: "OderNow (proposed)", position: "Branded guest ordering, service operations, kitchen display, billing documents and owner reporting.", basis: "Listed (proposed) · per outlet, paid upfront for 12–36 months · INR, before tax", pricing: "Starter ₹23,988 and Growth ₹41,988 for 12 months, under review and not yet active. Enterprise quoted.", url: "" },
+  { name: "Petpooja", position: "Cloud billing, inventory, CRM and reports, with add-ons including digital ordering and KDS.", basis: "Listed · annual or monthly options", pricing: "Official pricing page offers annual and monthly options across Basic, Core and Growth Scale, with a localised-pricing caveat. No reliable INR figure extracted.", url: "https://www.petpooja.com/poss/pricing" },
+  { name: "Dotpe", position: "Restaurant ordering, billing, inventory and CRM.", basis: "Quoted", pricing: "Price based on requirements; the site directs merchants to contact the vendor.", url: "https://business.dotpe.in/" },
+  { name: "UrbanPiper", position: "Delivery-channel and POS integration-focused suite.", basis: "Quoted · by products, regions and scope", pricing: "Tailored pricing by products, regions and scope.", url: "https://www.urbanpiper.com/" },
+  { name: "Gofrugal", position: "Restaurant POS, recipe and inventory, and reports.", basis: "Listed · per user per month · INR", pricing: "Official restaurant FAQ says it starts at ₹500 per user per month. A per-user rate is not directly comparable with a per-outlet plan.", url: "https://www.gofrugal.com/restaurant/restaurant-pos-software/" },
+  { name: "Restroworks", position: "Enterprise and multi-location restaurant suite, demo-led.", basis: "Quoted · demo-led", pricing: "No comparable INR rate verified.", url: "https://www.restroworks.com/large-chain-restaurant-software/" },
+  { name: "Orderlina", position: "International digital-menu, table QR and online-ordering product.", basis: "Listed · per month · USD", pricing: "Free and USD 19/month Pro plans, billed monthly. India-specific scope not verified.", url: "https://orderlina.com/en/pricing" },
 ];
 
 export const pricingFaqs = [

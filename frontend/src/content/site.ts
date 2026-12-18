@@ -34,17 +34,17 @@ export const productGroups: { title: string; items: NavItem[] }[] = [
     title: "Guest experience",
     items: [
       { label: "Digital storefront and menu", href: "/products/digital-storefronts/", desc: "Your brand, your menu, on every guest's phone.", icon: "storefront" },
-      { label: "QR ordering", href: "/products/guest-ordering/", desc: "Table-side ordering without an app download.", icon: "qr" },
-      { label: "Direct ordering", href: "/products/guest-ordering/", desc: "Pickup and configured delivery from your own channel.", icon: "bag" },
-      { label: "Order tracking", href: "/products/guest-ordering/", desc: "Guests see each order move from kitchen to table.", icon: "track" },
+      { label: "QR ordering", href: "/products/guest-ordering/#qr-ordering", desc: "Table-side ordering without an app download.", icon: "qr" },
+      { label: "Direct ordering", href: "/products/guest-ordering/#pickup", desc: "Pickup and configured delivery from your own channel.", icon: "bag" },
+      { label: "Order tracking", href: "/products/guest-ordering/#order-tracking", desc: "Guests see each order move from kitchen to table.", icon: "track" },
     ],
   },
   {
     title: "Hospitality operations",
     items: [
       { label: "Restaurant operations", href: "/products/service-operations/", desc: "Live orders across dine-in, pickup and rooms.", icon: "ops" },
-      { label: "Table and staff workflows", href: "/products/service-operations/", desc: "Staff-assisted ordering and running tables.", icon: "table" },
-      { label: "Kitchen display", href: "/products/service-operations/", desc: "Tickets that move with the kitchen.", icon: "kds" },
+      { label: "Table and staff workflows", href: "/products/service-operations/#table-and-staff", desc: "Staff-assisted ordering and running tables.", icon: "table" },
+      { label: "Kitchen display", href: "/products/service-operations/#kitchen-display", desc: "Tickets that move with the kitchen.", icon: "kds" },
       { label: "Billing and printing", href: "/products/printing-hardware/", desc: "Bills, KOTs and print-ready documents.", icon: "print" },
     ],
   },
@@ -52,7 +52,7 @@ export const productGroups: { title: string; items: NavItem[] }[] = [
     title: "Business management",
     items: [
       { label: "Merchant workspace", href: "/products/merchant-operations/", desc: "Menus, staff, QR codes and settings together.", icon: "workspace" },
-      { label: "Customer relationships", href: "/products/merchant-operations/", desc: "Know the guests who order with you directly.", icon: "people" },
+      { label: "Customer relationships", href: "/products/merchant-operations/#customer-relationships", desc: "Know the guests who order with you directly.", icon: "people" },
       { label: "Reports and insights", href: "/products/insights/", desc: "Operational visibility, outlet by outlet.", icon: "chart" },
       { label: "Multi-outlet management", href: "/products/multi-outlet/", desc: "Scoped access and one view across locations.", icon: "outlets" },
     ],
@@ -97,6 +97,7 @@ export const footerGroups: { title: string; links: { label: string; href: string
     title: "Resources",
     links: [
       { label: "Getting started", href: "/getting-started/" },
+      { label: "How it works", href: "/how-it-works/" },
       { label: "Resources", href: "/resources/" },
       { label: "FAQ", href: "/faq/" },
       { label: "Support", href: "/support/" },
@@ -123,7 +124,6 @@ export const legalPages: { slug: string; label: string; publicUrl: string | null
   { slug: "contact", label: "Operator and grievances", publicUrl: "https://odernow.io/contact.html", footer: true },
   { slug: "cancellations-refunds", label: "Cancellations and refunds", publicUrl: "https://odernow.io/cancellations-refunds.html", footer: true },
   { slug: "delivery", label: "Delivery and fulfilment", publicUrl: "https://odernow.io/delivery.html", footer: true },
-  { slug: "legal-notice", label: "Legal notice", publicUrl: null, footer: false },
 ];
 
 export const marqueeWords = [

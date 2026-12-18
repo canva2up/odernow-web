@@ -468,7 +468,8 @@
 .plan-for { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wine); }
 .plan-name { font-size: clamp(2rem, 1.5rem + 1.5vw, 2.8rem); font-weight: 350; letter-spacing: -0.04em; line-height: 1; }
 .plan-text { color: var(--text-2); }
-.plan-price { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line-strong); font-weight: 650; color: var(--wine); }
+.plan-price { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--line-strong); font-weight: 650; color: var(--wine); display: grid; gap: 2px; }
+.plan-price .plan-per { margin-bottom: 6px; }
 .plan-amount { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem); font-weight: 450; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .plan-per { font-weight: 500; font-size: 0.92rem; }
 .plan-eq { display: block; margin-top: 4px; font-size: 0.85rem; font-weight: 500; color: var(--text-2); }

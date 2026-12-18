@@ -34,7 +34,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="mx-h">
+      <section id="compare" className="section" aria-labelledby="mx-h">
         <div className="container">
           <SectionHead align="split" eyebrow="Compare plans" title={<span id="mx-h">What each plan includes.</span>} lede="Core ordering and operations are on every plan. Rows marked as pending are confirmed with you before you buy." />
           <PlanMatrix />

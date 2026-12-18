@@ -7,6 +7,7 @@ import { Demo } from "@/components/demos/Demo";
 import { FaqList } from "@/components/FaqList";
 import { Reveal } from "@/components/Reveal";
 import Link from "next/link";
+import { capAnchor, productDepth } from "@/content/productDepth";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -25,11 +26,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   if (!p) notFound();
   const idx = products.indexOf(p);
   const darkDemo = p.demo === "kds";
+  const depth = productDepth[p.slug];
 
   return (
     <>
       <PageHero eyebrow={p.eyebrow} title={p.title} lede={p.intro} image={p.image} imageAlt={p.imageAlt} variant={variants[idx]}>
-        <Link className="btn btn-primary btn-lg" href="/getting-started/" data-testid="product-get-started">Discuss your requirements</Link>
+        <Link className="btn btn-primary btn-lg" href="/getting-started/" data-testid="product-get-started">Get Started</Link>
         <a className="btn btn-outline btn-lg" href="#demo" data-testid="product-see-demo">See the demonstration</a>
       </PageHero>
 
@@ -58,21 +60,36 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       <section className="section section-paper2" aria-labelledby="caps-h">
         <div className="container">
-          <SectionHead align="split" eyebrow="Capabilities" title={<span id="caps-h">What's included, and how available it is.</span>} lede="Availability labels come from our capability register. Anything marked as confirmed in consultation is discussed with you before you commit." />
+          <SectionHead align="split" eyebrow="Capabilities" title={<span id="caps-h">What it does, and how available it is.</span>} lede="Availability labels come from our capability register. A capability is what the software does; whether your plan includes it is confirmed in the plan comparison and your quote." />
+          <dl className="cap-legend" data-testid="cap-legend">
+            <div><dt>Capability</dt><dd>What the software does. Confirmed with you in consultation before you buy.</dd></div>
+            <div><dt>Included in your plan</dt><dd>An entitlement listed in the <Link className="link-btn" href="/pricing/#compare">plan comparison</Link> and your quote.</dd></div>
+            <div><dt>Where configured or planned</dt><dd>Needs setup for your outlet, is quoted separately, or isn&apos;t available yet.</dd></div>
+          </dl>
           <div className="caps" data-testid="product-capabilities">
             {p.capabilities.map((c) => (
-              <Reveal key={c.title} className="cap"><b>{c.title}</b><p>{c.text}</p><Status k={c.key} /></Reveal>
+              <div key={c.title} id={capAnchor[c.key]} className="cap-anchor"><Reveal className="cap"><b>{c.title}</b><p>{c.text}</p><Status k={c.key} /></Reveal></div>
             ))}
           </div>
         </div>
       </section>
 
       <section className="section" aria-labelledby="use-h">
-        <div className="container">
-          <SectionHead eyebrow="Use cases" title={<span id="use-h">Where it fits.</span>} />
-          <div className="usecases">
-            {p.useCases.map((u) => <Reveal key={u.segment} className="usecase"><small>{u.segment}</small><p>{u.text}</p></Reveal>)}
+        <div className="container prep-grid">
+          <div>
+            <SectionHead eyebrow="Use cases" title={<span id="use-h">Where it fits.</span>} />
+            <div className="usecases">
+              {p.useCases.map((u) => <Reveal key={u.segment} className="usecase"><small>{u.segment}</small><p>{u.text}</p></Reveal>)}
+            </div>
           </div>
+          {depth && (
+            <Reveal className="prep" >
+              <p className="eyebrow">Before you start</p>
+              <h3 className="h4">What you&apos;ll prepare</h3>
+              <ul data-testid="product-prepare">{depth.prepare.map((x) => <li key={x}>{x}</li>)}</ul>
+              {depth.guide && <Link className="link-btn" href={depth.guide.href} data-testid="product-guide-link">Read the guide: {depth.guide.label} →</Link>}
+            </Reveal>
+          )}
         </div>
       </section>
 
@@ -92,11 +109,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <section className="section" aria-labelledby="pfaq-h">
         <div className="container split-faq">
           <SectionHead eyebrow="Questions" title={<span id="pfaq-h">About {p.name.toLowerCase()}.</span>} />
-          <FaqList items={p.faqs} testid="product-faq" />
+          <FaqList items={[...p.faqs, ...(depth?.faqs ?? [])]} testid="product-faq" />
         </div>
       </section>
 
-      <CtaBand title={`Talk to us about ${p.name.toLowerCase()}.`} text="We'll walk through your workflow and confirm what's available for your business today." />
+      <CtaBand title={`Ready to start with ${p.name.toLowerCase()}?`} text="Choose a plan and check out online, or talk to us first if your setup needs a tailored quote." secondary={{ label: "See pricing", href: "/pricing/" }} />
     </>
   );
 }

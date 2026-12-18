@@ -1,7 +1,7 @@
 // Founder approval sheet. Every figure is derived from the review price engine, so the sheet
 // always matches what /pricing/ and /checkout/ show. Public-facing items only: the internal
 // salesperson offers, quotas and sales targets in the proposal are deliberately excluded.
-import { evaluateOffer, formatINR, plans, publicOffers, termPrice, terms } from "@/lib/commerce/engine";
+import { formatINR, offerDiscount, plans, publicOffers, termPrice, terms } from "@/lib/commerce/engine";
 import { addOns, matrix } from "@/content/commercial";
 
 export interface Decision { id: string; item: string; proposal: string; note?: string }
@@ -38,14 +38,14 @@ const termRows: Decision[] = terms.map((t) => {
 const offerRows: Decision[] = [
   ...publicOffers.map((o) => {
     const pay = (plan: "starter" | "growth") => {
-      const r = evaluateOffer(o.code, plan, 12);
-      return r.ok ? formatINR(termPrice(plan, 12)!.total - r.discount) : "n/a";
+      const disc = offerDiscount(o, plan, 12);
+      return disc === null ? "n/a" : formatINR(termPrice(plan, 12)!.total - disc);
     };
     return {
       id: `offer-${o.id}`,
       item: `${o.title}`,
       proposal: `${Math.round(o.percent * 100)}% off 12-month software, max ${formatINR(o.capMinor)} · Starter pays ${pay("starter")}, Growth pays ${pay("growth")}`,
-      note: `${cohort[o.id] ?? ""}; needs a real, enforced cohort count`,
+      note: `${cohort[o.id] ?? ""}; ${o.cohort === "open" ? "the open cohort in this preview" : "opens only after the previous cohort is full"}; needs a real, server-enforced cohort count`,
     };
   }),
   { id: "offer-festival", item: "Festival or season campaign", proposal: "5–10% off a new 12-month subscription, max ₹3,000, with genuine published dates and cap", note: "Future" },

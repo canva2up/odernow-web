@@ -14,18 +14,22 @@ export function ReviewStep({ d, set, q, errors, expired, onExpire, onRequote, ve
       {expired ? (
         <div className="notice co-warn" role="alert" data-testid="co-quote-expired">This quote has expired. Prices and offers are rechecked before you can pay. <button type="button" className="btn btn-outline" onClick={onRequote} data-testid="co-requote">Refresh quote</button></div>
       ) : (
-        <p className="muted">Quote version {version} · valid for 7 days (simulated). <button type="button" className="link-btn" onClick={onExpire} data-testid="co-sim-expire">Simulate expiry</button></p>
+        <p className="muted">Quote version {version} · valid for 7 days (simulated). {process.env.NEXT_PUBLIC_SITE_MODE !== "public" && <button type="button" className="link-btn" onClick={onExpire} data-testid="co-sim-expire">Simulate expiry</button>}</p>
       )}
       <dl className="co-terms">
         <div><dt>Service period</dt><dd>{d.months} months, starting when your subscription is activated after verified payment</dd></div>
-        <div><dt>Pay now</dt><dd>{formatINR(q.payable)}, before applicable tax</dd></div>
+        <div><dt>Estimated subtotal</dt><dd>{formatINR(q.payable)} before applicable tax. At launch, the final amount due, including any tax and its basis, is shown before you pay</dd></div>
         <div><dt>Renewal</dt><dd>Quoted before your term ends. No automatic renewal in this preview</dd></div>
         <div><dt>Guest bills</dt><dd>Your guests&apos; bills belong to your business and are separate from this subscription</dd></div>
       </dl>
       <fieldset className="co-agree" data-invalid={!!errors.agree}>
-        <legend>Agreements (review drafts)</legend>
-        <label className="co-check"><input type="checkbox" checked={d.agree.msa} onChange={tick("msa")} data-testid="co-agree-msa" /> I accept the <Link className="link-btn" href="/legal/review-drafts/#merchant-service-agreement">Merchant Service Agreement</Link> (draft, version pending)</label>
-        <label className="co-check"><input type="checkbox" checked={d.agree.sub} onChange={tick("sub")} data-testid="co-agree-sub" /> I accept the <Link className="link-btn" href="/legal/review-drafts/#subscription-terms">subscription, renewal and cancellation terms</Link> (draft)</label>
+        <legend>{process.env.NEXT_PUBLIC_SITE_MODE === "public" ? "Agreements" : "Agreements (preview test: these are unapproved templates, not terms you can accept)"}</legend>
+        {process.env.NEXT_PUBLIC_SITE_MODE === "public" ? (
+          <p className="muted" data-testid="co-terms-pending">The Merchant Service Agreement and the subscription, renewal and cancellation terms are being finalised. You&apos;ll be able to read and accept them here once they&apos;re published.</p>
+        ) : (<>
+        <label className="co-check"><input type="checkbox" checked={d.agree.msa} onChange={tick("msa")} data-testid="co-agree-msa" /> I accept the <Link className="link-btn" href="/legal/review-drafts/merchant-service-agreement/">Merchant Service Agreement</Link> (template, version pending)</label>
+        <label className="co-check"><input type="checkbox" checked={d.agree.sub} onChange={tick("sub")} data-testid="co-agree-sub" /> I accept the <Link className="link-btn" href="/legal/review-drafts/subscription-terms/">subscription, renewal and cancellation terms</Link> (template, version pending)</label>
+        </>)}
         <label className="co-check"><input type="checkbox" checked={d.agree.privacy} onChange={tick("privacy")} data-testid="co-agree-privacy" /> I have read the <Link className="link-btn" href="/legal/privacy/">privacy notice</Link></label>
         <label className="co-check"><input type="checkbox" checked={d.agree.marketing} onChange={tick("marketing")} data-testid="co-agree-marketing" /> Optional: send me product news. Not required to buy</label>
         {errors.agree && <p className="field-error" role="alert">{errors.agree}</p>}
@@ -53,7 +57,7 @@ export function PaymentStep({ d, set, q, onDone }: { d: CheckoutData; set: Set; 
       <div aria-live="polite" data-testid="co-pay-status">
         {d.method === "online" && (
           <div className="co-pay">
-            {d.online === "idle" && <button type="button" className="btn btn-primary btn-lg" onClick={() => { on("creating"); later(() => on("awaiting"), 700); }} data-testid="co-pay-online">Pay {formatINR(q.payable)} (simulated)</button>}
+            {d.online === "idle" && <button type="button" className="btn btn-primary btn-lg" onClick={() => { on("creating"); later(() => on("awaiting"), 700); }} data-testid="co-pay-online">Simulate payment · {formatINR(q.payable)} before tax</button>}
             {d.online === "creating" && <p>Creating your payment order…</p>}
             {d.online === "awaiting" && (
               <div className="co-provider" data-testid="co-provider">

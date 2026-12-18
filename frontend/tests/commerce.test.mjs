@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { availability, statusLabel, statusTone } from "../src/content/availability.ts";
-import { termPrice, evaluateOffer, buildQuote, selectableTerm } from "../src/lib/commerce/engine.ts";
+import { termPrice, evaluateOffer, buildQuote, selectableTerm, offerDiscount, publicOffers } from "../src/lib/commerce/engine.ts";
 
 const rupees = (minor) => minor / 100;
 
@@ -47,13 +47,30 @@ test("48/60 month terms are preview-only", () => {
 });
 
 test("founding offers honour percentage and cap", () => {
-  const cases = [["FOUNDING10-DEMO", "starter", 19190], ["FOUNDING10-DEMO", "growth", 35988], ["FOUNDING40-DEMO", "starter", 20390], ["FOUNDING40-DEMO", "growth", 37488], ["FOUNDING50-DEMO", "starter", 21589], ["FOUNDING50-DEMO", "growth", 38988]];
-  for (const [code, plan, payable] of cases) {
-    const r = evaluateOffer(code, plan, 12);
-    assert.equal(r.ok, true);
-    const q = buildQuote(plan, 12, { discount: r.discount, title: r.offer.title }, []);
-    assert.equal(rupees(q.payable), payable, `${code} ${plan}`);
+  const cases = [["founding-10", "starter", 19190], ["founding-10", "growth", 35988], ["founding-40", "starter", 20390], ["founding-40", "growth", 37488], ["founding-50", "starter", 21589], ["founding-50", "growth", 38988]];
+  for (const [id, plan, payable] of cases) {
+    const o = publicOffers.find((x) => x.id === id);
+    const q = buildQuote(plan, 12, { discount: offerDiscount(o, plan, 12), title: o.title }, []);
+    assert.equal(rupees(q.payable), payable, `${id} ${plan}`);
   }
+});
+
+test("only the open founding cohort can be redeemed", () => {
+  const r = evaluateOffer("FOUNDING10-DEMO", "starter", 12);
+  assert.equal(r.ok, true);
+  assert.equal(rupees(r.discount), 4798);
+  assert.equal(evaluateOffer("FOUNDING40-DEMO", "starter", 12).reason, "not-open");
+  assert.equal(evaluateOffer("founding50-demo", "growth", 12).reason, "not-open");
+  assert.equal(publicOffers.filter((o) => o.cohort === "open").length, 1);
+});
+
+test("rounding boundaries: whole-rupee totals and monthly equivalents", () => {
+  const eq = (plan, m) => rupees(termPrice(plan, m).monthlyEquivalent);
+  assert.deepEqual([eq("starter", 12), eq("starter", 24), eq("starter", 36), eq("growth", 24), eq("growth", 36)], [1999, 1839, 1759, 3219, 3079]);
+  const q = buildQuote("starter", 12, { discount: evaluateOffer("FOUNDING10-DEMO", "starter", 12).discount, title: "x" }, []);
+  assert.equal(rupees(q.monthlyEquivalent), 1599);
+  for (const plan of ["starter", "growth"]) for (const m of [12, 24, 36, 48, 60]) assert.equal(termPrice(plan, m).total % 100, 0);
+  assert.equal(termPrice("enterprise", 12), null);
 });
 
 test("offer failure states and no stacking with term savings", () => {

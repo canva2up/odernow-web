@@ -24,7 +24,10 @@ export function Hero() {
     if (!el) return;
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.2 });
     io.observe(el);
-    return () => io.disconnect();
+    // Also pause while the browser tab is hidden.
+    const vis = () => { if (document.hidden) setInView(false); else setInView(el.getBoundingClientRect().bottom > 0); };
+    document.addEventListener("visibilitychange", vis);
+    return () => { io.disconnect(); document.removeEventListener("visibilitychange", vis); };
   }, []);
 
   useEffect(() => {

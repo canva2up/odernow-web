@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { addOns } from "@/content/commercial";
-import { evaluateOffer, formatINR, publicOffers, selectableTerm, termPrice, terms, type PlanId, type Term } from "@/lib/commerce/engine";
+import { evaluateOffer, formatINR, openCohort, publicOffers, selectableTerm, termPrice, visibleTerms as terms, type PlanId, type Term } from "@/lib/commerce/engine";
 import { syntheticAccount, syntheticBusiness, type AssistedQuote, type CheckoutData } from "./checkoutData";
 
 type Set = (fn: (d: CheckoutData) => CheckoutData) => void;
@@ -147,6 +147,7 @@ export function OfferStep({ d, set, quote }: StepProps) {
   return (
     <div className="co-stack">
       {d.months !== 12 && <p className="notice">Your {d.months}-month term already includes its standard term saving. Launch offers apply to 12-month terms only, and savings never stack.</p>}
+      {d.months !== 12 && openCohort && <BetterSaving plan={d.plan} months={d.months} />}
       {quote && !quote.expired ? (
         <p className="notice">Your quote includes one approved offer, applied for you. Other codes can&apos;t be combined with it.</p>
       ) : (
@@ -174,11 +175,25 @@ export function OfferStep({ d, set, quote }: StepProps) {
         {o.status === "error" && <p className="field-error" role="alert">{o.message} {o.message.includes("connection") && <button type="button" className="link-btn" onClick={() => { setNetFail(false); apply(o.code); }}>Retry</button>}</p>}
         {o.status === "idle" && o.message && <p className="muted">{o.message}</p>}
       </div>
-      <details className="co-demo">
+      {process.env.NEXT_PUBLIC_SITE_MODE !== "public" && <details className="co-demo">
         <summary>Demo codes for testing states</summary>
         <p className="small">FOUNDING10-DEMO, FOUNDING40-DEMO, FOUNDING50-DEMO (valid on 12 months) · GROWTH-DEMO (Growth only) · EXPIRED-DEMO · USED-DEMO · QUOTE-DEMO (only inside its quote) · anything else is invalid.</p>
         <label className="co-check"><input type="checkbox" checked={netFail} onChange={(e) => setNetFail(e.target.checked)} data-testid="co-sim-network" /> Simulate a network failure on the next check</label>
-      </details>
+      </details>}
     </div>
+  );
+}
+
+// Compares the chosen longer term with 12 months plus the open founding offer, so the buyer can see which saves more.
+function BetterSaving({ plan, months }: { plan: PlanId; months: Term }) {
+  const long = termPrice(plan, months);
+  const r = openCohort ? evaluateOffer(openCohort.code, plan, 12) : null;
+  const short = termPrice(plan, 12);
+  if (!long || !short || !r || !r.ok) return null;
+  const shortPay = short.total - r.discount;
+  return (
+    <p className="fine" data-testid="co-better-saving">
+      For comparison: 12 months with {r.offer.title} would be {formatINR(shortPay)} (≈ {formatINR(Math.round(shortPay / 1200) * 100)}/month). Your {months}-month term is {formatINR(long.total)} (≈ {formatINR(long.monthlyEquivalent)}/month) and covers {months - 12} more months of service.
+    </p>
   );
 }

@@ -42,6 +42,7 @@ export function Checkout() {
   const [version, setVersion] = useState(1);
   const [sheet, setSheet] = useState(false);
   const [ready, setReady] = useState(false);
+  const [urlNote, setUrlNote] = useState("");
   const [restored, setRestored] = useState(false);
   const head = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
@@ -66,8 +67,15 @@ export function Checkout() {
       return;
     }
     const plan = (p.get("plan") === "growth" ? "growth" : "starter") as PlanId;
-    const t = Number(p.get("term")) as Term;
-    setD(initialData(plan, [12, 24, 36].includes(t) && selectableTerm(t) ? t : 12));
+    const rawTerm = p.get("term");
+    const t = Number(rawTerm) as Term;
+    const termOk = [12, 24, 36].includes(t) && selectableTerm(t);
+    const rawPlan = p.get("plan");
+    if (qid && !qq) setUrlNote("We couldn't open that quote. The link may be incomplete or the quote replaced; ask your OderNow contact for a new link. You can still continue with self-service below.");
+    else if (rawPlan === "enterprise") setUrlNote("Enterprise is quoted for your outlets and scope, so it can't be bought here. Request a quote from our team, or continue with Starter below.");
+    else if (rawPlan && rawPlan !== "starter" && rawPlan !== "growth") setUrlNote("We didn't recognise that plan, so we've selected Starter. You can change it below.");
+    else if (rawTerm && !termOk) setUrlNote(`A ${rawTerm}-month term isn't available to buy, so we've selected 12 months. You can choose 24 or 36 months below.`);
+    setD(initialData(plan, termOk ? t : 12));
   }, []);
 
   useEffect(() => {
@@ -110,6 +118,7 @@ export function Checkout() {
           We kept your progress from earlier in this tab. <button type="button" className="link-btn" onClick={startOver} data-testid="co-start-over">Start over</button>
         </p>
       )}
+      {urlNote && <p className="notice co-warn" role="status" data-testid="co-url-note">{urlNote}</p>}
       <nav aria-label="Checkout steps" className="co-steps">
         <ol>
           {STEPS.map((s, i) => (
@@ -132,20 +141,21 @@ export function Checkout() {
           {step === 3 && <ServicesStep {...props} />}
           {step === 4 && <OfferStep {...props} />}
           {step === 5 && <ReviewStep d={d} set={set} q={q} errors={errors} expired={expired} onExpire={() => setExpired(true)} onRequote={requote} version={version} />}
-          {step === 6 && <PaymentStep d={d} set={set} q={q} onDone={() => { setDone(7); go(7); }} />}
-          {step === 7 && <ActivationStep d={d} />}
+          {process.env.NEXT_PUBLIC_SITE_MODE !== "public" && step === 6 && <PaymentStep d={d} set={set} q={q} onDone={() => { setDone(7); go(7); }} />}
+          {process.env.NEXT_PUBLIC_SITE_MODE !== "public" && step === 7 && <ActivationStep d={d} />}
           {step < 6 && (
             <div className="co-nav">
               {step > 0 && <button type="button" className="btn btn-outline" onClick={() => go(step - 1)} data-testid="co-back">Back</button>}
-              <button type="button" className="btn btn-primary btn-lg" onClick={next} data-testid="co-continue">{step === 5 ? "Continue to payment" : "Continue"}</button>
+              <button type="button" className="btn btn-primary btn-lg" onClick={next} disabled={process.env.NEXT_PUBLIC_SITE_MODE === "public" && step === 5} data-testid="co-continue">{step === 5 ? "Continue to payment" : "Continue"}</button>
             </div>
           )}
+          {process.env.NEXT_PUBLIC_SITE_MODE === "public" && step === 5 && <p className="notice" data-testid="co-public-hold">Purchases open once our commercial terms are approved and published. Until then, <a className="link-btn" href="/contact/">talk to our team</a> and we&apos;ll prepare your quote.</p>}
           {Object.keys(errors).length > 0 && step !== 5 && <p className="field-error" role="alert" data-testid="co-errors">Please fix the highlighted fields.</p>}
         </section>
 
         <aside className="co-summary" data-open={sheet} aria-label="Order summary" data-testid="co-summary">
           <button type="button" className="co-sheet-toggle" onClick={() => setSheet((s) => !s)} aria-expanded={sheet} data-testid="co-summary-toggle">
-            <span>Pay now <b>{formatINR(q.payable)}</b></span><span>{sheet ? "Hide summary" : "View summary"}</span>
+            <span>Subtotal before tax <b>{formatINR(q.payable)}</b></span><span>{sheet ? "Hide summary" : "View summary"}</span>
           </button>
           <div className="co-summary-body">
             <p className="eyebrow">Your quote{quote ? ` · ${quote.id} v${version}` : ""}</p>
@@ -155,8 +165,8 @@ export function Checkout() {
                 <li key={l.label}><span>{l.label}</span><span>{l.amount === null ? l.note : formatINR(l.amount)}</span></li>
               ))}
             </ul>
-            <p className="co-total"><span>Pay now</span><b data-testid="co-payable">{formatINR(q.payable)}</b></p>
-            <p className="fine">For {d.months} months of service, ≈ {formatINR(q.monthlyEquivalent)}/month equivalent. Before applicable tax. Renewal is quoted separately.</p>
+            <p className="co-total"><span>Estimated subtotal before applicable tax</span><b data-testid="co-payable">{formatINR(q.payable)}</b></p>
+            <p className="fine">For {d.months} months of service, ≈ {formatINR(q.monthlyEquivalent)}/month equivalent. Tax isn&apos;t calculated in this preview, so this isn&apos;t a final amount due. Renewal is quoted separately.</p>
             {quote && <p className="fine">Prepared by {quote.preparedBy}. Valid until {quote.validUntil}{expired ? " (expired)" : ""}.</p>}
             <span className="tag-illustrative">Simulated preview · review prices</span>
             {(step > 0 || done > 0) && !restored && <button type="button" className="link-btn co-reset" onClick={startOver} data-testid="co-summary-start-over">Start over</button>}

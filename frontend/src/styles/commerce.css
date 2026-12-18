@@ -11,14 +11,14 @@
 .matrix td[data-pending="true"] { color: var(--text-3); font-style: italic; }
 .addon-price { color: var(--wine) !important; font-weight: 650; font-size: 0.85rem !important; margin-top: var(--s3); }
 .offers { display: grid; gap: var(--s4); }
-.offer { padding: var(--s6); border-radius: var(--r-lg); background: var(--ivory); border: 1px solid var(--line); display: grid; gap: var(--s3); align-content: start; }
+.offer { padding: var(--s6); border-radius: var(--r-lg); background: var(--ivory); border: 1px solid var(--line); display: grid; gap: var(--s3); align-content: start; min-width: 0; overflow-wrap: anywhere; }
 .offer .fine { margin-top: 0; }
 .offer code, .co-bank code { font-size: 0.85em; background: var(--paper-2); padding: 2px 6px; border-radius: 6px; }
 .offer-value { font-size: 1.25rem; font-weight: 450; letter-spacing: -0.02em; color: var(--wine); }
 .offer-dark { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .offer-dark .offer-value { color: var(--brass); }
-@media (min-width: 760px) { .offers { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .offers { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 760px) { .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .offers { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* ---------- Checkout ---------- */
 .co-page { padding-top: clamp(32px, 5vw, 72px); }
@@ -116,6 +116,34 @@ body:has(.co-page) .site-footer { padding-bottom: 72px; }
   .legal-nav ul { flex-direction: column; }
   .legal-nav a { border-radius: var(--r-md); width: 100%; }
 }
+.legal-doc h2[id], .legal-section h2, #contents, #related { scroll-margin-top: calc(var(--header-h) + 24px); }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; font-size: var(--fs-small); color: var(--text-2); margin-bottom: var(--s4); }
+.crumbs li + li::before { content: "/"; margin-right: 6px; color: var(--line-strong); }
+.crumbs a { color: var(--wine); font-weight: 600; }
+.legal-toc-box { padding: var(--s5) var(--s6); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--ivory); }
+.legal-toc { display: grid; gap: 6px; padding-left: 1.2em; list-style: decimal; color: var(--text-2); }
+.legal-toc a { font-size: 0.98rem; }
+.legal-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px 20px; padding: var(--s5) var(--s6); border: 1px solid var(--line-strong); border-radius: var(--r-md); }
+.legal-meta dt { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wine); }
+.legal-meta dd { margin: 2px 0 0; color: var(--ink); }
+.legal-pending { padding: 10px 14px; border-left: 3px dashed var(--line-strong); font-style: italic; }
+.legal-related { display: grid; gap: 6px; }
+.legal-draft-card { color: inherit; text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
+.legal-draft-card:hover, .legal-draft-card:focus-visible { border-color: var(--wine); transform: translateY(-2px); }
+.legal-pager { display: flex; justify-content: space-between; gap: 16px; margin-top: var(--s10); padding-top: var(--s6); border-top: 1px solid var(--line-strong); }
+.legal-pager a { display: grid; gap: 2px; color: var(--wine); font-weight: 600; min-height: 44px; }
+.legal-pager a:last-child { text-align: right; }
+.legal-pager small { font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); }
+.legal-hub { display: grid; gap: var(--s3); max-width: var(--container-read); }
+.legal-hub-link { display: grid; gap: 4px; padding: var(--s5) var(--s6); border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--ivory); color: var(--ink); transition: border-color 0.2s ease, transform 0.2s ease; }
+.legal-hub-link:hover, .legal-hub-link:focus-visible { border-color: var(--wine); transform: translateX(4px); }
+.legal-hub-link b { font-size: 1.15rem; font-weight: 600; }
+.legal-hub-link small { color: var(--text-2); font-size: var(--fs-small); }
+@media print {
+  .legal-nav, .legal-pager, .crumbs, .legal-toc-box { display: none !important; }
+  .legal-layout { display: block; }
+}
+
 
 /* ---------- Checkout: saved progress + order reference ---------- */
 .co-restored { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: var(--s6); }

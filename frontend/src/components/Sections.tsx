@@ -6,7 +6,7 @@ import { srcSet } from "@/lib/img";
 import { products } from "@/content/products";
 import { statusLabel, statusTone, type CapabilityKey } from "@/content/availability";
 
-export function SectionHead({ eyebrow, title, lede, align = "left", light = false }: { eyebrow: string; title: React.ReactNode; lede?: string; align?: "left" | "split"; light?: boolean }) {
+export function SectionHead({ eyebrow, title, lede, align = "left", light = false }: { eyebrow: string; title: React.ReactNode; lede?: React.ReactNode; align?: "left" | "split"; light?: boolean }) {
   return (
     <Reveal className={`section-head ${align === "split" ? "section-head-split" : ""} ${light ? "on-dark" : ""}`}>
       <div>

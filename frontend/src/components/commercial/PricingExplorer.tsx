@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Reveal } from "../Reveal";
 import { planFamilies } from "../Blocks";
-import { formatINR, termPrice, terms, type Term } from "@/lib/commerce/engine";
+import { formatINR, termPrice, visibleTerms as terms, type Term } from "@/lib/commerce/engine";
 
 export function PricingExplorer() {
   const [months, setMonths] = useState<Term>(12);
@@ -20,7 +20,7 @@ export function PricingExplorer() {
             );
           })}
         </div>
-        <p className="fine term-note">48 and 60 month terms are shown for review only, pending Finance approval. Prices before applicable tax.</p>
+        <p className="fine term-note">{process.env.NEXT_PUBLIC_SITE_MODE === "public" ? "" : "48 and 60 month terms are shown for review only, pending Finance approval. "}Prices before applicable tax, paid upfront for the term.</p>
       </div>
 
       <div className="plans">
@@ -32,13 +32,14 @@ export function PricingExplorer() {
               <h3 className="plan-name">{p.name}</h3>
               <p className="plan-text">{p.text}</p>
               {tp ? (
-                <p className="plan-price" data-testid={`plan-price-${p.id}`}>
-                  <span className="plan-amount">{formatINR(tp.total)}</span> <span className="plan-per">for {months} months, paid upfront</span>
+                <div className="plan-price" data-testid={`plan-price-${p.id}`}>
+                  <span className="plan-amount">{formatINR(tp.total)}</span>
+                  <span className="plan-per">for {months} months, paid upfront · 1 outlet</span>
                   <span className="plan-eq">≈ {formatINR(tp.monthlyEquivalent)}/month equivalent</span>
                   {tp.termSaving > 0 && <span className="plan-eq">Saves {formatINR(tp.termSaving)} against {formatINR(tp.baseline)} at the 12-month rate</span>}
-                </p>
+                </div>
               ) : (
-                <p className="plan-price" data-testid={`plan-price-${p.id}`}><span className="plan-amount">Tailored</span> <span className="plan-per">quotation for your outlets and scope</span></p>
+                <div className="plan-price" data-testid={`plan-price-${p.id}`}><span className="plan-amount">Tailored</span><span className="plan-per">quotation for your outlets and scope</span></div>
               )}
               {tp ? (
                 <Link className={`btn ${i === 1 ? "btn-brass" : "btn-primary"}`} href={`/checkout/?plan=${p.id}&term=${months}`} data-testid={`select-${p.id}`}>Select {p.name}</Link>

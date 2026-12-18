@@ -7,6 +7,8 @@ import { PageHero, SectionHead, CtaBand, RelatedProducts } from "@/components/Se
 import { Demo } from "@/components/demos/Demo";
 import { Reveal, MaskReveal } from "@/components/Reveal";
 import { srcSet } from "@/lib/img";
+import { FaqList } from "@/components/FaqList";
+import { solutionDepth } from "@/content/solutionDepth";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -21,12 +23,13 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
   const s = getSolution((await params).slug);
   if (!s) notFound();
   const darkDemo = s.demo === "kds";
+  const depth = solutionDepth[s.slug];
 
   return (
     <>
       <PageHero eyebrow={s.eyebrow} title={s.title} lede={s.intro} image={s.image} imageAlt={s.imageAlt} variant={s.layout}>
         <Link className="btn btn-primary btn-lg" href="/getting-started/" data-testid="solution-get-started">Get Started</Link>
-        <Link className="btn btn-outline btn-lg" href="/products/">Explore Products</Link>
+        <Link className="btn btn-outline btn-lg" href="/pricing/" data-testid="solution-pricing">See pricing</Link>
       </PageHero>
 
       <section className="section section-paper2" aria-labelledby="day-h" data-testid="solution-day">
@@ -78,7 +81,24 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
         </div>
       </section>
 
-      <CtaBand title={`Let's talk about your ${s.name.toLowerCase().replace("businesses", "business")}.`} />
+      {depth && (
+        <section className="section section-paper2" aria-labelledby="sprep-h">
+          <div className="container split-faq">
+            <Reveal className="prep">
+              <p className="eyebrow">Before you start</p>
+              <h2 id="sprep-h" className="h4">What to prepare</h2>
+              <ul data-testid="solution-prepare">{depth.prepare.map((x) => <li key={x}>{x}</li>)}</ul>
+              <Link className="link-btn" href="/getting-started/">How getting started works →</Link>
+            </Reveal>
+            <div>
+              <SectionHead eyebrow="Questions" title={`Asked by ${s.name.toLowerCase()}.`} />
+              <FaqList items={depth.faqs} testid="solution-faq" />
+            </div>
+          </div>
+        </section>
+      )}
+
+      <CtaBand title={`Let's talk about your ${s.name.toLowerCase().replace("businesses", "business")}.`} text="Start with a plan online, or talk to us if you need several outlets or a tailored setup." secondary={{ label: "Talk to sales", href: "/contact/" }} />
     </>
   );
 }

@@ -34,6 +34,7 @@ export default function Home() {
           <SectionHead align="split" eyebrow="01 · A connected ecosystem" title={<span id="eco-h">One order. Every person who touches it.</span>} lede="Guests, restaurant teams and business operators usually work in separate tools. OderNow connects them around the same order, so information moves instead of being re-typed." />
           <Ecosystem />
           <OrderJourney />
+          <p className="tour-cta"><Link className="link-btn" href="/how-it-works/" data-testid="home-tour-link">Take the guided tour of this order →</Link></p>
         </div>
       </section>
 
@@ -146,7 +147,7 @@ export default function Home() {
       <section className="section section-paper2" aria-labelledby="faq-h" data-testid="section-faq">
         <div className="container split-faq">
           <SectionHead eyebrow="13 · Questions" title={<span id="faq-h">What merchants ask us first.</span>} lede="Precise answers, without guarantees we can't make." />
-          <FaqList items={faqs} testid="home-faq" />
+          <FaqList items={faqs.slice(0, 9)} testid="home-faq" />
         </div>
       </section>
 

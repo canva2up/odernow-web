@@ -24,6 +24,8 @@ export const terms: { months: Term; incentive: number; status: TermStatus; label
 ];
 
 export const selectableTerm = (t: Term) => terms.find((x) => x.months === t)?.status !== "preview-only";
+// The public build leaves held terms out instead of showing a disabled price menu.
+export const visibleTerms = process.env.NEXT_PUBLIC_SITE_MODE === "public" ? terms.filter((t) => t.status !== "preview-only") : terms;
 
 const toRupeeMinor = (minor: number) => Math.round(minor / 100) * 100;
 
@@ -46,7 +48,7 @@ export function termPrice(plan: PlanId, months: Term): TermPrice | null {
 // ---------- Offers (synthetic, preview only) ----------
 export type OfferResult =
   | { ok: true; offer: Offer; discount: number }
-  | { ok: false; reason: "invalid" | "expired" | "redeemed" | "ineligible-term" | "ineligible-plan" | "quote-bound"; message: string };
+  | { ok: false; reason: "invalid" | "expired" | "redeemed" | "ineligible-term" | "ineligible-plan" | "quote-bound" | "not-open"; message: string };
 
 export interface Offer {
   id: string;
@@ -60,33 +62,47 @@ export interface Offer {
   audience: "public" | "quote";
   quoteId?: string;
   fixedMinor?: number;
+  // Founding cohorts are sequential: only the open cohort can be redeemed. In a real integration Central's
+  // server decides which cohort is open from enforced counts; this client value is synthetic.
+  cohort?: "open" | "later";
 }
 
 export const publicOffers: Offer[] = [
-  { id: "founding-10", code: "FOUNDING10-DEMO", title: "Founding merchants · first 10", percent: 0.2, capMinor: 600000, terms: [12], plans: ["starter", "growth"], state: "proposed", audience: "public" },
-  { id: "founding-40", code: "FOUNDING40-DEMO", title: "Founding merchants · next 40", percent: 0.15, capMinor: 450000, terms: [12], plans: ["starter", "growth"], state: "proposed", audience: "public" },
-  { id: "founding-50", code: "FOUNDING50-DEMO", title: "Founding merchants · next 50", percent: 0.1, capMinor: 300000, terms: [12], plans: ["starter", "growth"], state: "proposed", audience: "public" },
+  { id: "founding-10", code: "FOUNDING10-DEMO", title: "Founding merchants · first 10", percent: 0.2, capMinor: 600000, terms: [12], plans: ["starter", "growth"], state: "proposed", audience: "public", cohort: "open" },
+  { id: "founding-40", code: "FOUNDING40-DEMO", title: "Founding merchants · next 40", percent: 0.15, capMinor: 450000, terms: [12], plans: ["starter", "growth"], state: "proposed", audience: "public", cohort: "later" },
+  { id: "founding-50", code: "FOUNDING50-DEMO", title: "Founding merchants · next 50", percent: 0.1, capMinor: 300000, terms: [12], plans: ["starter", "growth"], state: "proposed", audience: "public", cohort: "later" },
 ];
 
+// Preview tools (demo failure codes, simulation switches) are left out of the public build. The check is
+// written inline at each use, so the minifier can drop preview-only branches from the public bundle.
+export const openCohort = publicOffers.find((o) => o.cohort === "open");
+
 // Demo-only codes that exercise failure states. Never real codes.
-const demoCodes: Offer[] = [
+const demoCodes: Offer[] = process.env.NEXT_PUBLIC_SITE_MODE === "public" ? [] : [
   { id: "expired", code: "EXPIRED-DEMO", title: "Expired demo campaign", percent: 0.1, capMinor: 300000, terms: [12], plans: ["starter", "growth"], state: "expired", audience: "public" },
   { id: "redeemed", code: "USED-DEMO", title: "Already redeemed demo code", percent: 0.1, capMinor: 300000, terms: [12], plans: ["starter", "growth"], state: "redeemed", audience: "public" },
   { id: "growth-only", code: "GROWTH-DEMO", title: "Growth-only demo offer", percent: 0.1, capMinor: 300000, terms: [12], plans: ["growth"], state: "proposed", audience: "public" },
   { id: "quote-offer", code: "QUOTE-DEMO", title: "Quote-bound offer (fictional)", percent: 0, fixedMinor: 150000, capMinor: 150000, terms: [12], plans: ["growth"], state: "proposed", audience: "quote", quoteId: "Q-DEMO-0001" },
 ];
 
+// Discount an offer would give on a plan and term, ignoring cohort and state. Used for review displays.
+export function offerDiscount(offer: Offer, plan: PlanId, months: Term): number | null {
+  const tp = termPrice(plan, months);
+  if (!tp) return null;
+  return offer.fixedMinor ?? Math.min(toRupeeMinor(tp.total * offer.percent), offer.capMinor);
+}
+
 export function evaluateOffer(code: string, plan: PlanId, months: Term, quoteId?: string): OfferResult {
   const offer = [...publicOffers, ...demoCodes].find((o) => o.code === code.trim().toUpperCase());
   if (!offer) return { ok: false, reason: "invalid", message: "This code isn't recognised. Check it and try again." };
   if (offer.state === "expired") return { ok: false, reason: "expired", message: "This offer has expired." };
   if (offer.state === "redeemed") return { ok: false, reason: "redeemed", message: "This code has already been redeemed." };
+  if (offer.cohort === "later") return { ok: false, reason: "not-open", message: `This founding cohort isn't open yet. It opens only after the previous cohort is full${openCohort ? `; the current offer is ${openCohort.title}` : ""}.` };
   if (offer.audience === "quote" && offer.quoteId !== quoteId) return { ok: false, reason: "quote-bound", message: "This offer belongs to a specific quote and can't be used here." };
   if (!offer.plans.includes(plan)) return { ok: false, reason: "ineligible-plan", message: `This offer isn't available for the ${plan} plan.` };
   if (!offer.terms.includes(months)) return { ok: false, reason: "ineligible-term", message: `This offer applies to 12-month terms only. Your ${months}-month term already includes its standard term saving, and offers don't stack.` };
-  const tp = termPrice(plan, months);
-  if (!tp) return { ok: false, reason: "invalid", message: "This plan is quoted individually." };
-  const discount = offer.fixedMinor ?? Math.min(toRupeeMinor(tp.total * offer.percent), offer.capMinor);
+  const discount = offerDiscount(offer, plan, months);
+  if (discount === null) return { ok: false, reason: "invalid", message: "This plan is quoted individually." };
   return { ok: true, offer, discount };
 }
 

@@ -44,6 +44,24 @@ export default function GettingStarted() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="ready-h">
+        <div className="container split-faq">
+          <SectionHead eyebrow="Readiness checklist" title={<span id="ready-h">Have these ready before setup.</span>} lede="None of this is needed to choose a plan. It makes configuration quicker once your subscription is active." />
+          <ul className="ready-list" data-testid="readiness-checklist">
+            {[
+              { t: "Your menu", d: "Categories, prices, sizes and add-ons, and photos of key dishes.", href: "/resources/guides/merchant-menu/" },
+              { t: "Tables and ordering modes", d: "Table names your team uses, and whether you offer pickup, delivery or room service.", href: "/resources/guides/first-qr-table/" },
+              { t: "People and roles", d: "Who is an owner, a manager or staff, and at which outlet.", href: "/products/merchant-operations/" },
+              { t: "Devices and printers", d: "A browser-capable screen for the kitchen, and each printer's model and connection.", href: "/products/printing-hardware/" },
+              { t: "Business details", d: "Your registered business name and billing contact. Tax details only where the approved checkout asks for them.", href: "/faq/#how-will-i-pay-for-my-subscription" },
+            ].map((x) => (
+              <li key={x.t}><Link href={x.href} className="ready-item"><b>{x.t}</b><span>{x.d}</span></Link></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+
       <section id="enquiry" className="section" aria-labelledby="enq-h">
         <div className="container contact-grid">
           <div>
