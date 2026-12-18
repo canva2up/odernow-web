@@ -20,6 +20,7 @@ export interface CheckoutData {
   business: { name: string; type: string; city: string; state: string; billingName: string; gstin: string };
   addOns: string[];
   offer: { code: string; status: "idle" | "loading" | "applied" | "error"; message: string; discount: number; title: string };
+  offerDraft: string; // what the buyer has typed in the offer code field, kept with saved progress
   agree: { msa: boolean; sub: boolean; privacy: boolean; marketing: boolean };
   method: "online" | "manual";
   online: OnlineState; manual: ManualState; reference: string;
@@ -32,6 +33,7 @@ export const initialData = (plan: PlanId, months: Term): CheckoutData => ({
   business: { name: "", type: "", city: "", state: "", billingName: "", gstin: "" },
   addOns: [],
   offer: { code: "", status: "idle", message: "", discount: 0, title: "" },
+  offerDraft: "",
   agree: { msa: false, sub: false, privacy: false, marketing: false },
   method: "online", online: "idle", manual: "idle", reference: "", orderRef: "",
 });
@@ -51,7 +53,7 @@ export interface SavedCheckout { search: string; d: CheckoutData; step: number; 
 export const settle = (d: CheckoutData): CheckoutData => ({
   ...d,
   offer: d.offer.status === "loading" ? { ...d.offer, status: "idle", message: "" } : d.offer,
-  online: d.online === "creating" ? "idle" : d.online === "verifying" ? "ambiguous" : d.online,
+  online: d.online === "creating" ? "idle" : d.online === "verifying" || d.online === "awaiting" ? "ambiguous" : d.online,
 });
 
 export function readSaved(search: string): SavedCheckout | null {

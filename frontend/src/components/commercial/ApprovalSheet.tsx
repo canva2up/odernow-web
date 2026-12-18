@@ -23,6 +23,7 @@ function Row({ r, m, onChange }: { r: Decision; m: Marks[string] | undefined; on
           ))}
         </div>
         <input className="ap-note" aria-label={`Note for ${r.item}`} placeholder="Note" value={m?.n ?? ""} onChange={(e) => onChange({ ...m, n: e.target.value })} data-testid={`ap-${r.id}-note`} />
+        {m?.c && <button type="button" className="link-btn ap-undo" onClick={() => onChange({ ...m, c: undefined })} data-testid={`ap-${r.id}-clear`}>Mark as open</button>}
       </td>
     </tr>
   );

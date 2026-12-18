@@ -165,7 +165,7 @@ export function OfferStep({ d, set, quote }: StepProps) {
       <form className="co-row" onSubmit={(e) => { e.preventDefault(); const v = (new FormData(e.currentTarget).get("code") as string) || ""; if (v.trim()) apply(v); }}>
         <div className="field">
           <label htmlFor="offer-code">Offer code</label>
-          <input id="offer-code" name="code" defaultValue={quote && !quote.expired ? quote.offerCode : ""} autoComplete="off" disabled={!!quote && !quote.expired} data-testid="co-offer-code" />
+          <input id="offer-code" name="code" value={quote && !quote.expired ? quote.offerCode : d.offerDraft} onChange={(e) => { const v = e.target.value; set((x) => ({ ...x, offerDraft: v })); }} autoComplete="off" disabled={!!quote && !quote.expired} data-testid="co-offer-code" />
         </div>
         <button type="submit" className="btn btn-primary" disabled={o.status === "loading" || (!!quote && !quote.expired)} data-testid="co-offer-apply">{o.status === "loading" ? "Checking…" : "Apply code"}</button>
       </form>

@@ -51,6 +51,12 @@ Truthful claims only (Pricing on request, no fake stats/logos/certs, illustrativ
 - The Follow one order journey is unchanged.
 - Fixes after the review: quote add-ons carry into checkout, the payment step stays locked until the review is valid, and an applied offer is rechecked on plan or term change. The ZIP was rebuilt.
 
+## Implemented (2026-12-18, follow-ups)
+- Unstyled preview fixed: `yarn build` now builds in an isolated copy (scripts/build-safe.sh), so it can't overwrite the dev server's .next.
+- Saved checkout progress: kept in this browser tab only (sessionStorage) and restored when the visitor returns, e.g. after reading an agreement. Includes the typed offer code. An interrupted payment comes back as "check payment status", never as a live payment. Start over clears it.
+- Fictional order reference (ODN-DEMO-XXXX), created at payment and shown in the payment step, the summary, as the bank-transfer reference and on activation.
+- /approval/ founder approval sheet (private, noindex, not linked). Figures come from the price engine. Sections: plans, terms, public offers, rules, optional services and founder decisions. Each row has Approve / Change / Hold, a note and "Mark as open". Decisions are saved in this browser; it prints on about two A4 landscape sheets. Internal sales offers, quotas and targets are excluded.
+
 ## Backlog
 - Open from the review: checkout progress resets if the visitor leaves the page; activation shows no order reference; add-on prices show only as quoted (no approved figures); the order-journey dot is desktop-only.
 - P0: founder approval of prices and offers, approved logo, real payment provider, and backend registration (Central).

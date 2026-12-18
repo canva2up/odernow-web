@@ -161,6 +161,7 @@ body:has(.co-page) .site-footer { padding-bottom: 72px; }
 .ap-sign { display: grid; gap: 12px; padding-top: var(--s6); border-top: 2px solid var(--ink); }
 .ap-sign p { display: flex; gap: 16px; align-items: flex-end; margin: 0; }
 .ap-sign p > span:first-child { min-width: 110px; font-weight: 600; }
+.ap-undo { display: inline-block; margin-top: 6px; font-size: var(--fs-small); }
 .ap-line { flex: 1; max-width: 420px; min-height: 1.6em; border-bottom: 1px solid var(--ink); }
 
 @media (max-width: 760px) {
@@ -181,7 +182,7 @@ body:has(.co-page) .site-footer { padding-bottom: 72px; }
 
 @media print {
   @page { size: A4 landscape; margin: 10mm; }
-  .site-header, .site-footer, .skip-link, .ap-actions, .ap-page .eyebrow { display: none !important; }
+  .site-header, .site-footer, .skip-link, .ap-actions, .ap-undo, .ap-page .eyebrow { display: none !important; }
   .ap-page { padding: 0 !important; }
   .ap-page .container { max-width: none; padding: 0; }
   .ap-title { font-size: 18pt; margin: 0 0 4pt; }
