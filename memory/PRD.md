@@ -39,7 +39,21 @@ Truthful claims only (Pricing on request, no fake stats/logos/certs, illustrativ
   - It uses a horizontal wave on desktop and a vertical line on phones.
   - With reduced motion, everything shows in its finished state.
 
+## Implemented (2026-12-18, commercial readiness v2, no redesign)
+- Founder proposal prices, all subject to approval: Starter ₹23,988 and Growth ₹41,988 for 12 months; 24/36-month term savings; 48/60 months preview-only; Enterprise quoted.
+- Commerce engine (src/lib/commerce/engine.ts) with 7 passing unit tests: founding offers (20%/15%/10%, capped) don't stack with term savings, and add-ons stay out of totals.
+- Pricing explorer and blocks: plans, comparison, add-ons, offers, market reference.
+- /checkout/: 8-step SIMULATED checkout. Online and manual-transfer payments are mocked: nothing is sent, stored or charged.
+- /quote/: assisted quote (fictional), including expired quote and requote handling.
+- Getting Started has two paths.
+- Legal pages carry verbatim reference copies of the published odernow.io documents. /legal/review-drafts/ lists policies awaiting drafting; no new policy text is published.
+- Checks: axe found 0 violations on 39 pages at 1440 and 390 px, and there are 0 broken internal links. Lighthouse: performance 89–95, accessibility, best practices 100.
+- The Follow one order journey is unchanged.
+- Fixes after the review: quote add-ons carry into checkout, the payment step stays locked until the review is valid, and an applied offer is rechecked on plan or term change. The ZIP was rebuilt.
+
 ## Backlog
+- Open from the review: checkout progress resets if the visitor leaves the page; activation shows no order reference; add-on prices show only as quoted (no approved figures); the order-journey dot is desktop-only.
+- P0: founder approval of prices and offers, approved logo, real payment provider, and backend registration (Central).
 - P0: approved logo, legal URLs, capability registry review, sign-in/enquiry destinations (owner approval)
 - P1: manual screen-reader pass, photo-hero LCP under 2.5 s (critical CSS), lint/test scripts, CSP hashes
 - P2: locale/RTL scaffolding, real product captures, price book components once approved

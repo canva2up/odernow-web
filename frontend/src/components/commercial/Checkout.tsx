@@ -51,7 +51,7 @@ export function Checkout() {
     if (qq) {
       setQuote(qq); setExpired(qq.expired); setVersion(qq.version);
       const r = qq.offerCode ? evaluateOffer(qq.offerCode, qq.plan, qq.months, qq.id) : null;
-      setD((x) => ({ ...initialData(qq.plan, qq.months), offer: r && r.ok ? { code: qq.offerCode, status: "applied", message: "", discount: r.discount, title: r.offer.title } : x.offer }));
+      setD((x) => ({ ...initialData(qq.plan, qq.months), addOns: qq.addOns, offer: r && r.ok ? { code: qq.offerCode, status: "applied", message: "", discount: r.discount, title: r.offer.title } : x.offer }));
       return;
     }
     const plan = (p.get("plan") === "growth" ? "growth" : "starter") as PlanId;
@@ -84,7 +84,7 @@ export function Checkout() {
         <ol>
           {STEPS.map((s, i) => (
             <li key={s}>
-              <button type="button" onClick={() => go(i)} disabled={i > done || (paidLock && i < 6) || (i === 7 && !paidLock)} aria-current={i === step ? "step" : undefined} data-state={i < done ? "done" : i === step ? "current" : "todo"} data-testid={`co-step-${i}`}>
+              <button type="button" onClick={() => go(i)} disabled={i > done || (paidLock && i < 6) || (i === 7 && !paidLock) || (i === 6 && !paidLock && Object.keys(validate(5, d, expired)).length > 0)} aria-current={i === step ? "step" : undefined} data-state={i < done ? "done" : i === step ? "current" : "todo"} data-testid={`co-step-${i}`}>
                 <span className="co-step-n">{i + 1}</span><span className="co-step-l">{s}</span>
               </button>
             </li>

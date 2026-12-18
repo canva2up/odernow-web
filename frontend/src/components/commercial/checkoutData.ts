@@ -3,12 +3,12 @@ import type { PlanId, Term } from "@/lib/commerce/engine";
 
 export const STEPS = ["Plan", "Account", "Business", "Services", "Offer", "Review", "Payment", "Activation"] as const;
 
-export interface AssistedQuote { id: string; version: number; plan: PlanId; months: Term; offerCode: string; preparedBy: string; validUntil: string; expired: boolean }
+export interface AssistedQuote { id: string; version: number; plan: PlanId; months: Term; offerCode: string; addOns: string[]; preparedBy: string; validUntil: string; expired: boolean }
 
 // Recipient-bound quotes a buyer would open from a secure link. Fictional.
 export const demoQuotes: Record<string, AssistedQuote> = {
-  "Q-DEMO-0001": { id: "Q-DEMO-0001", version: 2, plan: "growth", months: 12, offerCode: "QUOTE-DEMO", preparedBy: "OderNow sales team (fictional)", validUntil: "25 Dec 2026", expired: false },
-  "Q-DEMO-EXPIRED": { id: "Q-DEMO-EXPIRED", version: 1, plan: "starter", months: 24, offerCode: "", preparedBy: "OderNow sales team (fictional)", validUntil: "10 Dec 2026", expired: true },
+  "Q-DEMO-0001": { id: "Q-DEMO-0001", version: 2, plan: "growth", months: 12, offerCode: "QUOTE-DEMO", addOns: ["Menu digitisation"], preparedBy: "OderNow sales team (fictional)", validUntil: "25 Dec 2026", expired: false },
+  "Q-DEMO-EXPIRED": { id: "Q-DEMO-EXPIRED", version: 1, plan: "starter", months: 24, offerCode: "", addOns: [], preparedBy: "OderNow sales team (fictional)", validUntil: "10 Dec 2026", expired: true },
 };
 
 export type OnlineState = "idle" | "creating" | "awaiting" | "verifying" | "verified" | "cancelled" | "failed" | "ambiguous";

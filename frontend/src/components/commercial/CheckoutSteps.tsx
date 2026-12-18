@@ -6,6 +6,13 @@ import { evaluateOffer, formatINR, publicOffers, selectableTerm, termPrice, term
 import { syntheticAccount, syntheticBusiness, type AssistedQuote, type CheckoutData } from "./checkoutData";
 
 type Set = (fn: (d: CheckoutData) => CheckoutData) => void;
+// Plan or term changed: recheck an applied offer against the new selection instead of dropping it.
+const recheck = (x: CheckoutData, plan: PlanId, months: Term, quoteId?: string): CheckoutData => {
+  if (x.offer.status !== "applied") return { ...x, plan, months };
+  const r = evaluateOffer(x.offer.code, plan, months, quoteId);
+  return { ...x, plan, months, offer: r.ok ? { ...x.offer, discount: r.discount, title: r.offer.title, message: "Offer rechecked for your new selection." } : { ...x.offer, status: "idle", discount: 0, message: `Offer removed: ${r.message}` } };
+};
+
 interface StepProps { d: CheckoutData; set: Set; errors: Record<string, string>; quote: AssistedQuote | null }
 
 const Field = ({ id, label, value, onChange, error, type = "text", hint, autoComplete }: { id: string; label: string; value: string; onChange: (v: string) => void; error?: string; type?: string; hint?: string; autoComplete?: string }) => (
@@ -26,7 +33,7 @@ export function PlanStep({ d, set, quote }: StepProps) {
         <legend>Plan</legend>
         {(["starter", "growth"] as PlanId[]).map((p) => (
           <label key={p} className="co-option" data-checked={d.plan === p}>
-            <input type="radio" name="plan" checked={d.plan === p} onChange={() => set((x) => ({ ...x, plan: p, offer: { ...x.offer, status: "idle", discount: 0, message: x.offer.status === "applied" ? "Your plan changed, so the offer was removed. Apply it again to recheck eligibility." : "" } }))} data-testid={`co-plan-${p}`} />
+            <input type="radio" name="plan" checked={d.plan === p} onChange={() => set((x) => recheck(x, p, x.months, quote?.id))} data-testid={`co-plan-${p}`} />
             <span><b>{p === "starter" ? "Starter" : "Growth"}</b><small>{formatINR(termPrice(p, d.months)!.total)} for {d.months} months</small></span>
           </label>
         ))}
@@ -39,7 +46,7 @@ export function PlanStep({ d, set, quote }: StepProps) {
           const tp = termPrice(d.plan, t.months)!;
           return (
             <label key={t.months} className="co-option" data-checked={d.months === t.months} data-disabled={!ok}>
-              <input type="radio" name="term" disabled={!ok} checked={d.months === t.months} onChange={() => set((x) => ({ ...x, months: t.months as Term, offer: { ...x.offer, status: "idle", discount: 0, message: x.offer.status === "applied" ? "Your term changed, so the offer was removed. Apply it again to recheck eligibility." : "" } }))} data-testid={`co-term-${t.months}`} />
+              <input type="radio" name="term" disabled={!ok} checked={d.months === t.months} onChange={() => set((x) => recheck(x, x.plan, t.months as Term, quote?.id))} data-testid={`co-term-${t.months}`} />
               <span><b>{t.months} months</b><small>{ok ? `${formatINR(tp.total)} upfront · ≈ ${formatINR(tp.monthlyEquivalent)}/month${t.incentive ? ` · ${Math.round(t.incentive * 100)}% term saving` : ""}` : "Preview only, pending Finance review"}</small></span>
             </label>
           );
